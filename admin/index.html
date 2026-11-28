@@ -727,43 +727,52 @@
           </div>
 
           <form id="vendorAccountForm" class="cms-card" style="border:1.5px solid var(--accent-leather);">
-            <h3 id="vendorFormHeading" style="color:var(--bg-saddle); margin-bottom:8px;">➕ Cấp Tài Khoản Mới Cho Nhà Cung Cấp</h3>
+            <h3 id="vendorFormHeading" style="color:var(--bg-saddle); margin-bottom:8px;">➕ Thêm Thành Viên / Nhà Cung Cấp Mới</h3>
             <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
-              Tạo tài khoản riêng hoặc cấp lại mật khẩu cho đối tác/nhà cung cấp trên <code>www.rapmau.com/admin</code>:
+              Tạo tài khoản mới, đổi tên đăng nhập, đổi mật khẩu hoặc phân quyền cho thành viên / nhà cung cấp trên <code>www.rapmau.com/admin</code>:
             </p>
             <div class="form-row">
               <div class="form-field">
-                <label>Tên Nhà Cung Cấp / Cửa Hàng *</label>
-                <input type="text" id="vFormName" placeholder="VD: Đạt Hưng Leather" required />
+                <label>Tên Thành Viên / Nhà Cung Cấp *</label>
+                <input type="text" id="vFormName" placeholder="VD: Xưởng Da Minh Phát" required />
               </div>
               <div class="form-field">
                 <label>Mã định danh (vendorId) *</label>
-                <input type="text" id="vFormVendorId" placeholder="VD: dathungleather" required />
+                <input type="text" id="vFormVendorId" placeholder="VD: minhphat" required />
               </div>
             </div>
             <div class="form-row">
               <div class="form-field">
                 <label>Tên đăng nhập (Username) *</label>
-                <input type="text" id="vFormUsername" placeholder="VD: dathungleather" required />
+                <input type="text" id="vFormUsername" placeholder="VD: minhphat" required />
               </div>
               <div class="form-field">
-                <label>Mật khẩu đăng nhập *</label>
-                <input type="text" id="vFormPassword" placeholder="VD: Dathung@2026" required />
+                <label>Mật khẩu đăng nhập (để trống nếu giữ nguyên khi sửa)</label>
+                <input type="password" id="vFormPassword" placeholder="Nhập mật khẩu mới..." />
               </div>
             </div>
             <div class="form-row">
               <div class="form-field">
+                <label>Vai trò tài khoản</label>
+                <select id="vFormRole">
+                  <option value="vendor">🏭 Thành viên / Nhà cung cấp</option>
+                  <option value="super_admin">👑 Quản trị viên (Toàn quyền)</option>
+                </select>
+              </div>
+              <div class="form-field">
                 <label>Tiền tố mã SKU</label>
                 <input type="text" id="vFormSkuPrefix" value="NCC" placeholder="VD: DH, PK..." />
               </div>
-              <div class="form-field">
-                <label>Số điện thoại / Zalo NCC</label>
-                <input type="text" id="vFormPhone" placeholder="VD: 0936.298.765" />
-              </div>
             </div>
-            <div class="form-field" style="margin-bottom:12px;">
-              <label>Link Website / Gian hàng Shopee của NCC</label>
-              <input type="text" id="vFormWebsite" placeholder="https://shopee.vn/..." />
+            <div class="form-row">
+              <div class="form-field">
+                <label>Số điện thoại / Zalo</label>
+                <input type="text" id="vFormPhone" placeholder="VD: 09xx..." />
+              </div>
+              <div class="form-field">
+                <label>Link Website / Gian hàng</label>
+                <input type="text" id="vFormWebsite" placeholder="https://..." />
+              </div>
             </div>
             <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px; font-size:13px; font-weight:700;">
               <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
@@ -1485,5 +1494,6 @@
   <div id="adminToast" class="toast-bar hidden">✅ Đã lưu thay đổi thành công!</div>
 
   <script type="module" src="/admin.js"></script>
+<script src="/assets/protect.js"></script>
 </body>
 </html>

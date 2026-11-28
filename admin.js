@@ -2,7 +2,7 @@ const CMS_OVERRIDE_KEY = 'rapmau_cms_catalog_override_v4';
 const ADMIN_SESSION_KEY = 'rapmau_admin_auth_session_v2';
 const ADMIN_CUSTOM_CRED_KEY = 'rapmau_admin_custom_cred';
 const DEFAULT_ADMIN_USERS = ['admin', 'tuaneruco'];
-const DEFAULT_ADMIN_PASS_PLAIN = 'Rapmau@2026';
+const DEFAULT_ADMIN_PASS_HASH = '48c43ece1d2eff3d2bb7f4fd1788b1833033229c129ffeb9a4b4834f0ac781b4';
 
 const DEFAULT_VENDORS_FALLBACK = [
   {
@@ -10,7 +10,7 @@ const DEFAULT_VENDORS_FALLBACK = [
     vendorId: 'all',
     vendorName: 'Quản Trị Tổng RAPMAU.COM (Mr.Tuan)',
     username: 'admin',
-    plainPassDefault: 'Rapmau@2026',
+    passwordHash: '48c43ece1d2eff3d2bb7f4fd1788b1833033229c129ffeb9a4b4834f0ac781b4',
     role: 'super_admin',
     skuPrefix: 'RM',
     phone: '0971.463.768',
@@ -24,7 +24,7 @@ const DEFAULT_VENDORS_FALLBACK = [
     vendorId: 'phukienlamdoda',
     vendorName: 'Phụ Kiện Làm Đồ Da',
     username: 'phukienlamdoda',
-    plainPassDefault: 'Phukien@2026',
+    passwordHash: '353e16de6a8cf9d6a7362eb8fcbf92c80629d8b1421f6194d9775e7d2f6423a1',
     role: 'vendor',
     skuPrefix: 'PK',
     phone: '0938.369.234',
@@ -38,7 +38,7 @@ const DEFAULT_VENDORS_FALLBACK = [
     vendorId: 'dathungleather',
     vendorName: 'Đạt Hưng Leather',
     username: 'dathungleather',
-    plainPassDefault: 'Dathung@2026',
+    passwordHash: '4dab4b5e842fedcec306f836049ae55a3cb8341f71857ddd40afd5d82d3d216d',
     role: 'vendor',
     skuPrefix: 'DH',
     phone: '0936.298.765',
@@ -52,7 +52,7 @@ const DEFAULT_VENDORS_FALLBACK = [
     vendorId: 'rapmau',
     vendorName: 'Xưởng RAPMAU.COM',
     username: 'xuongrapmau',
-    plainPassDefault: 'Xuong@2026',
+    passwordHash: '6334f540fbc1e6e1b02ef2276e92ca449498472bb9fbbcd96ad75b68e5a87f79',
     role: 'vendor',
     skuPrefix: 'DC',
     phone: '0971.463.768',
@@ -331,10 +331,8 @@ async function verifyAdminCredentials(username, password) {
   for (const v of vendorList) {
     if (v.active === false) continue;
     if (String(v.username || '').toLowerCase() === cleanUser) {
-      const expectedHash =
-        v.passwordHash ||
-        (v.plainPassDefault ? await sha256HexBrowser(v.plainPassDefault) : '');
-      if (inputHash === expectedHash || cleanPass === v.plainPassDefault) {
+      const expectedHash = v.passwordHash || '';
+      if (expectedHash && inputHash === expectedHash) {
         return {
           ok: true,
           username: v.username,
@@ -375,8 +373,7 @@ async function verifyAdminCredentials(username, password) {
     }
   }
 
-  const defaultHash = await sha256HexBrowser(DEFAULT_ADMIN_PASS_PLAIN);
-  if (DEFAULT_ADMIN_USERS.includes(cleanUser) && inputHash === defaultHash) {
+  if (DEFAULT_ADMIN_USERS.includes(cleanUser) && inputHash === DEFAULT_ADMIN_PASS_HASH) {
     return {
       ok: true,
       username: cleanUser,
@@ -385,7 +382,7 @@ async function verifyAdminCredentials(username, password) {
       vendorName: 'Quản Trị Tổng RAPMAU.COM',
       allowPatterns: true,
       allowTools: true,
-      token: defaultHash
+      token: DEFAULT_ADMIN_PASS_HASH
     };
   }
 
@@ -2525,18 +2522,27 @@ function bindAdminEvents() {
       const website = document.getElementById('vFormWebsite').value.trim();
       const allowTools = document.getElementById('vFormAllowTools').checked;
       const allowPatterns = document.getElementById('vFormAllowPatterns').checked;
+      const roleSelect = document.getElementById('vFormRole');
+      const selectedRole = roleSelect ? roleSelect.value : (vendorId === 'all' ? 'super_admin' : 'vendor');
 
-      const pwdHash = await sha256HexBrowser(password);
       const existingIdx = adminState.vendors.findIndex(
         (v) => v.vendorId === vendorId || String(v.username).toLowerCase() === username
       );
+      if (!password && existingIdx === -1) {
+        showToast('❌ Vui lòng nhập mật khẩu cho tài khoản thành viên mới!', true);
+        return;
+      }
+      const pwdHash = password
+        ? await sha256HexBrowser(password)
+        : adminState.vendors[existingIdx].passwordHash || DEFAULT_ADMIN_PASS_HASH;
+
       const newVendorObj = {
         id: existingIdx !== -1 ? adminState.vendors[existingIdx].id : `vendor-${Date.now()}`,
         vendorId,
         vendorName,
         username,
         passwordHash: pwdHash,
-        role: vendorId === 'all' ? 'super_admin' : 'vendor',
+        role: selectedRole,
         skuPrefix,
         phone,
         website,
@@ -2599,7 +2605,9 @@ function bindAdminEvents() {
         document.getElementById('vFormWebsite').value = v.website || '';
         document.getElementById('vFormAllowTools').checked = v.allowTools !== false;
         document.getElementById('vFormAllowPatterns').checked = Boolean(v.allowPatterns);
-        document.getElementById('vFormPassword').focus();
+        const roleEl = document.getElementById('vFormRole');
+        if (roleEl) roleEl.value = v.role || 'vendor';
+        document.getElementById('vFormUsername').focus();
         return;
       }
 
@@ -3170,13 +3178,14 @@ function bindAdminEvents() {
     showToast('✅ Đã lưu nội dung Website & cấu hình VietQR thành công!');
   });
 
-  // Đổi mật khẩu (hỗ trợ cả Super Admin và từng Nhà Cung Cấp tự đổi mật khẩu riêng)
+  // Đổi mật khẩu & tên đăng nhập (hỗ trợ cả Super Admin và từng Thành viên / NCC)
   document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const sess = getAuthSession();
+    const currentUsername = (sess && sess.username) || 'admin';
     const targetUsername = isVendorSession()
-      ? sess.username
-      : document.getElementById('pwdNewUsername').value.trim() || 'admin';
+      ? currentUsername
+      : document.getElementById('pwdNewUsername').value.trim().toLowerCase() || currentUsername;
     const currentPassword = document.getElementById('pwdCurrentInput').value;
     const newPassword = document.getElementById('pwdNewInput').value;
     const confirmPassword = document.getElementById('pwdConfirmInput').value;
@@ -3190,7 +3199,7 @@ function bindAdminEvents() {
       return;
     }
 
-    const check = await verifyAdminCredentials(targetUsername, currentPassword);
+    const check = await verifyAdminCredentials(currentUsername, currentPassword);
     if (!check.ok) {
       showToast('❌ Mật khẩu hiện tại không đúng!', true);
       return;
@@ -3208,9 +3217,12 @@ function bindAdminEvents() {
 
     const newHash = await sha256HexBrowser(newPassword);
     const vIdx = adminState.vendors.findIndex(
-      (v) => String(v.username || '').toLowerCase() === targetUsername.toLowerCase()
+      (v) =>
+        String(v.username || '').toLowerCase() === currentUsername.toLowerCase() ||
+        (!isVendorSession() && v.role === 'super_admin')
     );
     if (vIdx !== -1) {
+      adminState.vendors[vIdx].username = targetUsername;
       adminState.vendors[vIdx].passwordHash = newHash;
     }
     if (!isVendorSession()) {
@@ -3220,10 +3232,11 @@ function bindAdminEvents() {
       );
     }
     syncCatalogStatsAndPersistLocal();
+    renderVendorsTable();
     setAuthSession({ ...(sess || check), username: targetUsername, token: newHash }, true);
     e.target.reset();
     document.getElementById('pwdNewUsername').value = targetUsername;
-    showToast(`🔑 Đã cập nhật mật khẩu cho tài khoản [${targetUsername}] thành công!`);
+    showToast(`🔑 Đã cập nhật tài khoản [${targetUsername}] và mật khẩu thành công!`);
   });
 
   ['cfgBankId', 'cfgAccountNo', 'cfgAccountName'].forEach((id) => {
