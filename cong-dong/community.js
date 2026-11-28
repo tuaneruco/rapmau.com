@@ -5,6 +5,61 @@
   const STORAGE_KEY_COMMENTS = 'rapmau_community_custom_comments_v1';
   const STORAGE_KEY_LIKES = 'rapmau_community_likes_v1';
   const STORAGE_KEY_AUTHOR = 'rapmau_community_saved_author_v1';
+  const STORAGE_KEY_SPAM_GUARD = 'rapmau_community_spam_guard_v1';
+
+  let currentCaptchaAnswer = 7;
+
+  function refreshPostCaptcha() {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 8) + 1;
+    currentCaptchaAnswer = a + b;
+    const qEl = document.getElementById('postCaptchaQuestion');
+    const inEl = document.getElementById('postCaptchaInput');
+    if (qEl) qEl.textContent = `${a} + ${b} = ?`;
+    if (inEl) inEl.value = '';
+  }
+
+  function validateForumContent({ type, content, title = '' }) {
+    const now = Date.now();
+    const minLen = type === 'post' ? 15 : 5;
+    if (content.length < minLen) {
+      return `Nội dung quá ngắn (cần tối thiểu ${minLen} ký tự để tránh spam).`;
+    }
+    const urlMatches = `${title} ${content}`.match(/https?:\/\/|www\./gi) || [];
+    if (urlMatches.length > 1) {
+      return 'Không được chèn quá nhiều đường link quảng cáo trong một bài viết/bình luận.';
+    }
+    const spamPattern = /(cá cược|nhà cái|tài xỉu|nổ hũ|vay tiền nhanh|cho vay lãi|casino|bet88|kubet|xxx|sex)/i;
+    if (spamPattern.test(`${title} ${content}`)) {
+      return 'Nội dung chứa từ khóa vi phạm quy định cộng đồng.';
+    }
+    try {
+      const guard = JSON.parse(localStorage.getItem(STORAGE_KEY_SPAM_GUARD) || '{}');
+      const cooldownMs = type === 'post' ? 60000 : 20000;
+      const lastTs = type === 'post' ? guard.lastPostAt || 0 : guard.lastCommentAt || 0;
+      const remain = Math.ceil((lastTs + cooldownMs - now) / 1000);
+      if (remain > 0) {
+        return `Bạn thao tác quá nhanh. Vui lòng đợi ${remain} giây trước khi gửi tiếp.`;
+      }
+      const normalized = `${title}::${content}`.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (guard.lastContent && guard.lastContent === normalized && now - (guard.lastAnyAt || 0) < 600000) {
+        return 'Nội dung này vừa được gửi trước đó. Vui lòng không đăng trùng lặp.';
+      }
+    } catch {}
+    return '';
+  }
+
+  function recordForumSubmission({ type, content, title = '' }) {
+    try {
+      const guard = JSON.parse(localStorage.getItem(STORAGE_KEY_SPAM_GUARD) || '{}');
+      const now = Date.now();
+      if (type === 'post') guard.lastPostAt = now;
+      else guard.lastCommentAt = now;
+      guard.lastAnyAt = now;
+      guard.lastContent = `${title}::${content}`.toLowerCase().replace(/\s+/g, ' ').trim();
+      localStorage.setItem(STORAGE_KEY_SPAM_GUARD, JSON.stringify(guard));
+    } catch {}
+  }
 
   let categories = [];
   let threads = [];
@@ -409,6 +464,13 @@
       return;
     }
 
+    const spamErr = validateForumContent({ type: 'comment', content });
+    if (spamErr) {
+      alert(spamErr);
+      return;
+    }
+    recordForumSubmission({ type: 'comment', content });
+
     try {
       localStorage.setItem(STORAGE_KEY_AUTHOR, author);
     } catch {}
@@ -524,6 +586,7 @@
 
     // Open Modal
     function openModal() {
+      refreshPostCaptcha();
       if (postModal) postModal.classList.remove('hidden');
       if (postTitle) postTitle.focus();
     }
@@ -557,6 +620,26 @@
           alert('Vui lòng điền tiêu đề và nội dung thắc mắc!');
           return;
         }
+
+        const hpInput = document.getElementById('postWebsiteHp');
+        if (hpInput && hpInput.value.trim()) {
+          closeModal();
+          return;
+        }
+
+        const captchaInput = document.getElementById('postCaptchaInput');
+        if (!captchaInput || Number(captchaInput.value) !== currentCaptchaAnswer) {
+          alert('Kết quả xác minh chống spam chưa đúng. Vui lòng tính lại phép cộng!');
+          if (captchaInput) captchaInput.focus();
+          return;
+        }
+
+        const spamErr = validateForumContent({ type: 'post', title, content });
+        if (spamErr) {
+          alert(spamErr);
+          return;
+        }
+        recordForumSubmission({ type: 'post', title, content });
 
         try {
           localStorage.setItem(STORAGE_KEY_AUTHOR, author);

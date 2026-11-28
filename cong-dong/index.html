@@ -1569,6 +1569,24 @@
           ></textarea>
         </div>
 
+        <div style="position:absolute; left:-9999px; opacity:0; pointer-events:none;" aria-hidden="true">
+          <label for="postWebsiteHp">Website</label>
+          <input type="text" id="postWebsiteHp" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-group" style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px 12px;">
+          <label class="form-label" for="postCaptchaInput" style="margin-bottom:4px;">
+            🛡️ Xác minh chống spam: <strong id="postCaptchaQuestion">3 + 4 = ?</strong> (*)
+          </label>
+          <input
+            type="number"
+            id="postCaptchaInput"
+            class="form-input"
+            placeholder="Nhập kết quả phép tính..."
+            required
+          />
+        </div>
+
         <div class="modal-foot">
           <button type="button" class="btn-cancel" id="cancelPostBtn">Hủy</button>
           <button type="submit" class="btn-submit-post" id="submitPostBtn">Đăng Câu Hỏi Lên Diễn Đàn</button>
