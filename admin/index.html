@@ -436,6 +436,10 @@
           <span>🏭 Bài Viết &amp; Trang B2B</span>
           <span id="sideCountB2bArticles">3</span>
         </button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-seo-audit" id="navBtnSeoAudit">
+          <span>📊 SEO &amp; AIO Dashboard</span>
+          <span id="sideCountSeoPages">288</span>
+        </button>
         <button type="button" class="admin-nav-btn" data-tab="tab-settings" id="navBtnSettings">
           <span id="navSettingsLabel">⚙️ Nội Dung, VietQR &amp; Mật Khẩu</span>
         </button>
@@ -1236,6 +1240,72 @@
                 <div id="previewVietQrText" style="margin-top:10px; font-size:13.5px; font-weight:700; color:var(--bg-saddle);"></div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SEO & AIO DASHBOARD (THỐNG KÊ TOÀN BỘ LINK, H1, H2, H3, SCHEMA, AIO) -->
+      <section id="tab-seo-audit" class="admin-tab-panel hidden">
+        <div class="cms-card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <h2 style="color:var(--bg-saddle); margin-bottom:4px;">📊 Dashboard Kiểm Soát SEO &amp; AIO Toàn Website</h2>
+              <p style="font-size:13px; color:var(--text-muted); margin:0;">
+                Thống kê trực tiếp toàn bộ URL, Title, Meta Description, cây thẻ Heading (<strong>H1, H2, H3</strong>), Schema JSON-LD và các tín hiệu AI Overviews (AIO).
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="/llms.txt" target="_blank" class="btn btn-outline" style="font-size:12.5px; text-decoration:none;">🤖 Xem /llms.txt</a>
+              <a href="/sitemap.xml" target="_blank" class="btn btn-outline" style="font-size:12.5px; text-decoration:none;">🗺️ Xem /sitemap.xml</a>
+              <button type="button" id="btnRefreshSeoAudit" class="btn btn-secondary" style="font-size:12.5px;">🔄 Tải lại dữ liệu Audit</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;" id="seoAuditKpiGrid">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px;">
+              <div style="font-size:12px; color:#64748b;">Tổng số URL đang index</div>
+              <div id="seoKpiTotal" style="font-size:24px; font-weight:900; color:var(--bg-espresso);">--</div>
+            </div>
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px;">
+              <div style="font-size:12px; color:#166534;">Điểm SEO/AIO trung bình</div>
+              <div id="seoKpiAvgScore" style="font-size:24px; font-weight:900; color:#15803d;">--</div>
+            </div>
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px;">
+              <div style="font-size:12px; color:#92400e;">Trang cần tối ưu thêm</div>
+              <div id="seoKpiIssues" style="font-size:24px; font-weight:900; color:#d97706;">--</div>
+            </div>
+            <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:12px;">
+              <div style="font-size:12px; color:#0369a1;">Tệp nền tảng SEO/AIO</div>
+              <div id="seoKpiAssets" style="font-size:13px; font-weight:800; color:#0284c7; margin-top:4px;">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cms-card">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <button type="button" class="btn-sm btn-add seo-type-filter active" data-seo-filter="all">Tất cả</button>
+            <button type="button" class="btn-sm btn-detail seo-type-filter" data-seo-filter="article">📰 Bài viết Cẩm nang</button>
+            <button type="button" class="btn-sm btn-detail seo-type-filter" data-seo-filter="core">🏠 Trang chính &amp; Công cụ</button>
+            <button type="button" class="btn-sm btn-detail seo-type-filter" data-seo-filter="category">📂 21 Danh mục</button>
+            <button type="button" class="btn-sm btn-detail seo-type-filter" data-seo-filter="product">📐 253 Sản phẩm</button>
+            <button type="button" class="btn-sm btn-detail seo-type-filter" data-seo-filter="issues">⚠️ Chỉ xem trang có cảnh báo</button>
+            <input type="search" id="seoAuditSearchInput" placeholder="Tìm theo URL, Title, H1, H2..." style="flex:1; min-width:220px; padding:7px 12px; border:1px solid var(--border-stitch); border-radius:8px;" />
+          </div>
+
+          <div style="max-height:620px; overflow:auto; border:1px solid var(--border-soft); border-radius:10px;">
+            <table class="cms-table" style="font-size:12.5px;">
+              <thead>
+                <tr>
+                  <th>Link URL &amp; Loại</th>
+                  <th>Title &amp; Meta Description</th>
+                  <th>Cấu trúc H1 / H2 / H3</th>
+                  <th>Schema &amp; AIO</th>
+                  <th>Điểm</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="seoAuditTableBody"></tbody>
+            </table>
           </div>
         </div>
       </section>

@@ -3242,6 +3242,184 @@ function bindAdminEvents() {
   ['cfgBankId', 'cfgAccountNo', 'cfgAccountName'].forEach((id) => {
     document.getElementById(id).addEventListener('input', updateVietQrPreview);
   });
+
+  // ==================== TAB 6: SEO & AIO DASHBOARD ====================
+  const btnRefreshSeo = document.getElementById('btnRefreshSeoAudit');
+  if (btnRefreshSeo) btnRefreshSeo.addEventListener('click', () => loadSeoAuditDashboard(true));
+
+  const seoSearch = document.getElementById('seoAuditSearchInput');
+  if (seoSearch) {
+    seoSearch.addEventListener('input', () => renderSeoAuditTable());
+  }
+
+  document.querySelectorAll('.seo-type-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seo-type-filter').forEach((b) => {
+        b.classList.remove('active', 'btn-add');
+        b.classList.add('btn-detail');
+      });
+      btn.classList.add('active', 'btn-add');
+      btn.classList.remove('btn-detail');
+      window.__seoFilterMode = btn.dataset.seoFilter || 'all';
+      renderSeoAuditTable();
+    });
+  });
+
+  const seoTbody = document.getElementById('seoAuditTableBody');
+  if (seoTbody) {
+    seoTbody.addEventListener('click', (e) => {
+      const inspectBtn = e.target.closest('[data-seo-inspect]');
+      if (inspectBtn) {
+        const idx = Number(inspectBtn.dataset.seoInspect);
+        const page = (window.__seoAuditData?.pages || [])[idx];
+        if (!page) return;
+        const details = [
+          `URL: https://www.rapmau.com${page.url}`,
+          `Title (${page.titleLen} ký tự): ${page.title}`,
+          `Description (${page.descLen} ký tự): ${page.description}`,
+          `Canonical: ${page.canonical || 'Chưa có'}`,
+          `Schema JSON-LD: ${(page.schemas || []).join(', ') || 'Chưa có'}`,
+          `Số từ: ${page.wordCount} | Link nội bộ: ${page.internalLinks}`,
+          `\n--- H1 (${page.h1Count}) ---\n${(page.h1 || []).join('\n') || '(Không có)'}`,
+          `\n--- H2 (${page.h2Count}) ---\n${(page.h2 || []).map((x, i) => `${i + 1}. ${x}`).join('\n') || '(Không có)'}`,
+          `\n--- H3 (${page.h3Count}) ---\n${(page.h3 || []).map((x, i) => `${i + 1}. ${x}`).join('\n') || '(Không có)'}`,
+          page.issues && page.issues.length ? `\n--- CẢNH BÁO ---\n• ${page.issues.join('\n• ')}` : '\n✅ Đạt chuẩn SEO & AIO!'
+        ].join('\n');
+        alert(details);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-seo-jump]');
+      if (jumpBtn) {
+        const type = jumpBtn.dataset.seoJumpType;
+        const refId = jumpBtn.dataset.seoJump;
+        if (type === 'article') {
+          activateTab('tab-articles');
+          const artEdit = document.querySelector(`[data-edit-article="${refId}"]`);
+          if (artEdit) artEdit.click();
+        } else if (type === 'product') {
+          activateTab('tab-patterns');
+          const patEdit = document.querySelector(`[data-edit-sku="${refId}"]`);
+          if (patEdit) patEdit.click();
+        } else if (refId === 'b2b') {
+          activateTab('tab-b2b');
+        } else {
+          activateTab('tab-settings');
+        }
+      }
+    });
+  }
 }
 
+window.__seoFilterMode = 'all';
+window.__seoAuditData = null;
+
+async function loadSeoAuditDashboard(force = false) {
+  if (window.__seoAuditData && !force) {
+    renderSeoAuditTable();
+    return;
+  }
+  try {
+    const res = await fetch('/data/seo-audit.json?v=' + Date.now());
+    if (!res.ok) return;
+    window.__seoAuditData = await res.json();
+    const d = window.__seoAuditData;
+    const sideCount = document.getElementById('sideCountSeoPages');
+    if (sideCount) sideCount.textContent = d.totalPages || 0;
+    const kTotal = document.getElementById('seoKpiTotal');
+    if (kTotal) kTotal.textContent = d.totalPages || 0;
+    const kAvg = document.getElementById('seoKpiAvgScore');
+    if (kAvg) kAvg.textContent = `${d.avgScore || 0}%`;
+    const issueCount = (d.pages || []).filter((p) => (p.issues || []).length > 0).length;
+    const kIssues = document.getElementById('seoKpiIssues');
+    if (kIssues) kIssues.textContent = issueCount;
+    const a = d.aioAssets || {};
+    const kAssets = document.getElementById('seoKpiAssets');
+    if (kAssets) {
+      kAssets.innerHTML = [
+        a.robotsTxt ? '✅ robots.txt' : '❌ robots.txt',
+        a.sitemapXml ? '✅ sitemap.xml' : '❌ sitemap.xml',
+        a.llmsTxt ? '✅ llms.txt' : '❌ llms.txt',
+        a.notFound404 ? '✅ 404.html' : '❌ 404.html'
+      ].join(' • ');
+    }
+    renderSeoAuditTable();
+  } catch (err) {
+    console.error('Lỗi tải SEO audit:', err);
+  }
+}
+
+function renderSeoAuditTable() {
+  const tbody = document.getElementById('seoAuditTableBody');
+  if (!tbody || !window.__seoAuditData) return;
+  const mode = window.__seoFilterMode || 'all';
+  const q = (document.getElementById('seoAuditSearchInput')?.value || '').trim().toLowerCase();
+  const pages = window.__seoAuditData.pages || [];
+
+  const filtered = pages
+    .map((p, idx) => ({ p, idx }))
+    .filter(({ p }) => {
+      if (mode === 'issues' && (!p.issues || p.issues.length === 0)) return false;
+      if (mode !== 'all' && mode !== 'issues' && p.type !== mode) return false;
+      if (q) {
+        const hay = `${p.url} ${p.title} ${p.description} ${(p.h1 || []).join(' ')} ${(p.h2 || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .slice(0, 120);
+
+  const TYPE_LABELS = {
+    core: '🏠 Trang chính',
+    article: '📰 Bài viết',
+    category: '📂 Danh mục',
+    product: '📐 Sản phẩm'
+  };
+
+  tbody.innerHTML = filtered
+    .map(({ p, idx }) => {
+      const scoreColor = p.score >= 90 ? '#15803d' : p.score >= 75 ? '#d97706' : '#dc2626';
+      const h1Preview = (p.h1 || [])[0] || '<span style="color:#dc2626;">(Thiếu H1)</span>';
+      const h2List = (p.h2 || []).slice(0, 3).map((x) => `• ${x}`).join('<br/>');
+      return `
+        <tr>
+          <td style="min-width:190px;">
+            <div style="font-size:11px; font-weight:800; color:var(--bg-saddle);">${TYPE_LABELS[p.type] || p.type}</div>
+            <a href="${p.url}" target="_blank" style="font-weight:700; color:#0284c7; word-break:break-all;">${p.url}</a>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${p.wordCount} từ • ${p.internalLinks} link nội bộ</div>
+          </td>
+          <td style="min-width:240px;">
+            <div style="font-weight:700; color:var(--bg-espresso);">${p.title || '(Thiếu Title)'}</div>
+            <div style="font-size:11px; color:${p.titleLen >= 30 && p.titleLen <= 65 ? '#15803d' : '#d97706'};">Title: ${p.titleLen} ký tự</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">${(p.description || '').slice(0, 110)}${(p.description || '').length > 110 ? '...' : ''}</div>
+            <div style="font-size:11px; color:${p.descLen >= 70 && p.descLen <= 160 ? '#15803d' : '#d97706'};">Desc: ${p.descLen} ký tự</div>
+          </td>
+          <td style="min-width:220px;">
+            <div><strong>H1 (${p.h1Count}):</strong> ${h1Preview}</div>
+            <div style="font-size:11px; color:#475569; margin-top:3px;"><strong>H2 (${p.h2Count}) | H3 (${p.h3Count})</strong></div>
+            ${h2List ? `<div style="font-size:11px; color:#64748b; margin-top:2px;">${h2List}</div>` : ''}
+          </td>
+          <td style="min-width:140px;">
+            <div style="font-size:11px; font-weight:700; color:#0369a1;">${(p.schemas || []).join(', ') || 'Chưa có Schema'}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+              ${p.canonical ? '✅ Canonical' : '❌ Canonical'} • ${p.ogImage ? '✅ OG' : '❌ OG'}
+            </div>
+            ${p.issues && p.issues.length ? `<div style="font-size:11px; color:#dc2626; margin-top:3px;">⚠️ ${p.issues.join(', ')}</div>` : ''}
+          </td>
+          <td style="text-align:center;">
+            <strong style="font-size:15px; color:${scoreColor};">${p.score}%</strong>
+          </td>
+          <td>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <button type="button" class="btn-sm btn-detail" data-seo-inspect="${idx}">🌳 Cây H1-H3</button>
+              <button type="button" class="btn-edit-sm" data-seo-jump="${p.refId || ''}" data-seo-jump-type="${p.type}">✏️ Cập nhật</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
+}
+
+loadSeoAuditDashboard();
 initAdmin();
