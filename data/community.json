@@ -4,13 +4,13 @@
       "id": "all",
       "name": "Tất Cả Thảo Luận",
       "icon": "💬",
-      "count": 106
+      "count": 114
     },
     {
       "id": "nhap-mon",
       "name": "Người Mới Nhập Môn",
       "icon": "🔨",
-      "count": 8
+      "count": 9
     },
     {
       "id": "setup-xuong",
@@ -22,19 +22,19 @@
       "id": "ky-thuat-may",
       "name": "Kỹ Thuật May & Đục",
       "icon": "🧵",
-      "count": 8
+      "count": 10
     },
     {
       "id": "may-moc-xuong",
       "name": "Máy Móc & Sửa Chữa Xưởng",
       "icon": "⚙️",
-      "count": 43
+      "count": 46
     },
     {
       "id": "son-canh",
       "name": "Sơn Viền & Xử Lý Cạnh",
       "icon": "🎨",
-      "count": 11
+      "count": 12
     },
     {
       "id": "rap-mau",
@@ -46,7 +46,7 @@
       "id": "da-keo",
       "name": "Da Thuộc & Phụ Liệu",
       "icon": "🐂",
-      "count": 9
+      "count": 10
     },
     {
       "id": "khoe-tac-pham",
@@ -62,6 +62,264 @@
     }
   ],
   "threads": [
+    {
+      "id": "thread-107",
+      "categoryId": "may-moc-xuong",
+      "categoryName": "Máy Móc & Sửa Chữa Xưởng",
+      "title": "Người mới làm túi da thành phẩm có hông/đáy cong nên đầu tư máy may nào trước: Trụ ngang 380, Trụ đứng hay Trụ xoay 180 độ?",
+      "author": "Văn Thắng",
+      "authorRole": "Thành viên Cộng đồng Đồ Da",
+      "authorAvatar": "⚙️",
+      "createdAt": "2026-12-08T18:00:00Z",
+      "formattedDate": "08/12/2026",
+      "badge": "Tư Vấn Chọn Máy",
+      "badgeType": "solved",
+      "likes": 28,
+      "views": 415,
+      "stage": "may-rap",
+      "stageLabel": "3. May Ráp & Lên Phom",
+      "content": "Mình tay ngang mới bước vào nghề làm túi da, muốn mua máy may da để làm các mẫu túi thành phẩm có hông và góc bo cong. Nhờ anh em đi trước tư vấn giúp nên chọn dòng máy nào đáp ứng tốt và tối ưu chi phí ban đầu?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-107-1",
+          "author": "Phúc Hậu & Cộng Đồng",
+          "authorRole": "Thợ Xưởng Túi Da",
+          "authorAvatar": "🧰",
+          "isStaff": false,
+          "createdAt": "2026-12-08T18:20:00Z",
+          "formattedDate": "08/12/2026",
+          "content": "Lộ trình tối ưu chi phí cho người mới: đầu tư máy trụ ngang (dòng 380/335) trước để tập may đường thẳng, bo góc và vào viền túi. Khi tay nghề vững thì bổ sung thêm máy trụ đứng (post-bed) để xử lý các góc hẹp sâu, và nếu làm túi cao cấp số lượng lớn mới lên máy trụ xoay 180 độ. Ngoài ra xưởng làm túi chuyên nghiệp cũng cần kết hợp thêm máy lạng mép và máy bàn."
+        },
+        {
+          "id": "cmt-107-2",
+          "author": "Kỹ Thuật Rập Mẫu",
+          "authorRole": "Quản Trị Xưởng • 11 năm KN",
+          "authorAvatar": "🛠️",
+          "isStaff": true,
+          "createdAt": "2026-12-08T18:40:00Z",
+          "formattedDate": "08/12/2026",
+          "content": "Với túi thành phẩm có hông cong (gusset) hoặc đáy túi lộn, **máy trụ ngang (cylinder arm)** dễ thao tác nhất cho người mới vì phần trụ nhỏ gọn luồn được thân túi; còn các mẫu túi đứng phom cứng sâu lòng thì **máy trụ đứng** (như Sunstar KM-818) sẽ vào góc sát hơn."
+        }
+      ]
+    },
+    {
+      "id": "thread-108",
+      "categoryId": "ky-thuat-may",
+      "categoryName": "Kỹ Thuật May & Đục",
+      "title": "Dùng đục xiên Vergez Blanchard 3.0mm: Nên đục xuyên thẳng 5mm hay lấy dấu rồi dùng dùi (awl) để lỗ chỉ đẹp nhất?",
+      "author": "Trần Quốc Hãn",
+      "authorRole": "Thợ Da Thủ Công",
+      "authorAvatar": "🧵",
+      "createdAt": "2026-12-06T14:00:00Z",
+      "formattedDate": "06/12/2026",
+      "badge": "Kinh Nghiệm Thực Chiến",
+      "badgeType": "solved",
+      "likes": 45,
+      "views": 620,
+      "stage": "cat-dap",
+      "stageLabel": "1. Cắt & Dập Da",
+      "content": "Mình dùng đục Vergez Blanchard bản 3.0mm trên da dày khoảng 4–5mm: búa gõ rất đằm, không bị bật nảy. Nhiều anh em bảo Blanchard chỉ dùng lấy dấu rồi phải xài dùi mới may được, nhưng thực tế mình mài bén mũi đục là đóng xuyên luôn 5mm vẫn ra đường chỉ rất ưng ý. Anh em chia sẻ thêm góc nhìn về độ dày da và việc chuốt mũi đục nhé?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-108-1",
+          "author": "Thảo HaMa & Huỳnh Quang Vũ",
+          "authorRole": "Cộng Đồng Làm Đồ Da",
+          "authorAvatar": "🔨",
+          "isStaff": false,
+          "createdAt": "2026-12-06T14:30:00Z",
+          "formattedDate": "06/12/2026",
+          "content": "Kinh nghiệm thực tế:\n- Đục xiên có thể đóng xuyên được nhưng nên giới hạn độ dày da dưới **4mm** để miệng lỗ mặt trên không bị nong to hơn mặt dưới.\n- Mũi đục cần **chuốt/mài bén (polish)** mịn thì rút ra mới nhẹ và mép lỗ sắc nét, đặc biệt hiệu quả trên da Veg-tan hoặc Chrome có độ đàn hồi tốt.\n- Nếu làm hàng dày >4.5mm hoặc muốn mặt sau lỗ nhỏ đều tuyệt đối như mặt trước thì nên đóng lấy dấu ~1.5–2mm rồi kết hợp **dùi (awl)**."
+        }
+      ]
+    },
+    {
+      "id": "thread-109",
+      "categoryId": "nhap-mon",
+      "categoryName": "Người Mới Nhập Môn",
+      "title": "Làm bao da đựng Laptop có độ cong ôm máy số lượng lớn: Nên ép phom nhiệt hay khâu phẳng rồi dùng khuôn gỗ/kích thước chuẩn nhét vào?",
+      "author": "Em Phương Nhá",
+      "authorRole": "Người Mới & Xưởng Gia Công",
+      "authorAvatar": "💼",
+      "createdAt": "2026-12-05T15:00:00Z",
+      "formattedDate": "05/12/2026",
+      "badge": "Mẹo Lên Phom",
+      "badgeType": "solved",
+      "likes": 37,
+      "views": 510,
+      "stage": "may-rap",
+      "stageLabel": "3. May Ráp & Lên Phom",
+      "content": "Mình cần làm bao da đựng laptop dáng ôm cong hai mép như ép phom nhưng chạy số lượng nhiều, không thể dán da box rồi vuốt nhiệt thủ công từng cái vì rất mỏi tay. Có cách làm khuôn ép hay mẹo xử lý nào nhanh và đều phom hơn không?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-109-1",
+          "author": "Chung Hoang & Phan Minh Tiến",
+          "authorRole": "Thợ Xưởng Đồ Da",
+          "authorAvatar": "🏭",
+          "isStaff": false,
+          "createdAt": "2026-12-05T15:25:00Z",
+          "formattedDate": "05/12/2026",
+          "content": "Không cần ép nhiệt phức tạp đâu bạn: cứ cắt rập và **khâu phẳng bình thường**, sau đó làm một **cái khuôn (block gỗ/nhựa) đúng bằng kích thước thật của chiếc Macbook/Laptop** (cùng độ dày máy) rồi nhét vào bên trong để định hình, đường may sẽ tự kéo cong ôm khít đúng phom máy rất đều!"
+        }
+      ]
+    },
+    {
+      "id": "thread-110",
+      "categoryId": "da-keo",
+      "categoryName": "Da Thuộc & Phụ Liệu",
+      "title": "Da thật (túi hiệu) dùng lâu năm hoặc gặp khí hậu nóng ẩm Việt Nam có bị bong tróc lớp phủ bề mặt hay chỉ giả da mới bong?",
+      "author": "Hồng Anh",
+      "authorRole": "Phục Chế & Chăm Sóc Đồ Da",
+      "authorAvatar": "🐂",
+      "createdAt": "2026-12-04T10:00:00Z",
+      "formattedDate": "04/12/2026",
+      "badge": "Kiến Thức Da Thuộc",
+      "badgeType": "solved",
+      "likes": 52,
+      "views": 780,
+      "stage": "hoan-thien",
+      "stageLabel": "5. Sơn Cạnh & Hoàn Thiện",
+      "content": "Có khách bảo túi da thật không bao giờ bị bong tróc bề mặt mà chỉ có giả da PU mới bong. Thực tế khi làm phục chế đồ da tại Việt Nam, các dòng túi da thật cao cấp (kể cả túi store chính hãng) liệu có gặp tình trạng bong lớp phủ/lớp lót khi dính hóa chất hoặc bảo quản lâu ngày không?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-110-1",
+          "author": "Tran Trung Đức & Vicky Nguyen",
+          "authorRole": "Chuyên Gia Phục Chế Da",
+          "authorAvatar": "🎨",
+          "isStaff": false,
+          "createdAt": "2026-12-04T10:35:00Z",
+          "formattedDate": "04/12/2026",
+          "content": "Da thật vẫn có thể bị bong lớp phủ hoàn thiện (finish/topcoat) hoặc lớp lót bên trong nếu:\n1. Dính hóa chất tẩy rửa mạnh, cồn, nước hoa hoặc dung môi.\n2. Bị **lão hóa & ẩm mốc** do cất tủ kín lâu năm không dùng trong khí hậu nóng ẩm Việt Nam (nhiều túi store chính hãng vẫn bị bong lớp lót hoặc tróc lớp sơn bề mặt).\n3. Ngoài ra nhiều mẫu túi dùng chất liệu **coated canvas** (vải phủ nhựa) cũng dễ nhầm với da thật và có thể bong khi gãy gập. Nếu nặng ở phần lót đáy thì giải pháp triệt để nhất là tháo thay da lót mới."
+        }
+      ]
+    },
+    {
+      "id": "thread-111",
+      "categoryId": "may-moc-xuong",
+      "categoryName": "Máy Móc & Sửa Chữa Xưởng",
+      "title": "Tìm mua cụm chân vịt (bánh lăn đỏ, khung gang) thay thế cho máy lạng da Taking TK-801 — có dùng chung linh kiện dòng 801 khác không?",
+      "author": "Harry Phan",
+      "authorRole": "Thợ Bảo Trì Máy Xưởng",
+      "authorAvatar": "⚙️",
+      "createdAt": "2026-12-06T09:00:00Z",
+      "formattedDate": "06/12/2026",
+      "badge": "Linh Kiện Máy Lạng",
+      "badgeType": "solved",
+      "likes": 19,
+      "views": 295,
+      "stage": "cat-dap",
+      "stageLabel": "1. Cắt & Dập Da",
+      "content": "Cụm chân vịt (loại có bánh lăn đỏ, phần khung gang màu xám) của máy lạng da Taking TK-801 bên mình bị gãy ở chỗ vít dưới khi vận chuyển. Cho hỏi cụm chân vịt máy lạng dòng 801 của các hãng khác (Britex, Kaiser, Longtai...) có lắp chung được không và chi phí khoảng bao nhiêu?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-111-1",
+          "author": "Luat Tran & Kỹ Thuật Rập Mẫu",
+          "authorRole": "Cung Cấp Linh Kiện Máy May",
+          "authorAvatar": "🔧",
+          "isStaff": true,
+          "createdAt": "2026-12-06T09:30:00Z",
+          "formattedDate": "06/12/2026",
+          "content": "Các dòng máy lạng mép dao chuông chuẩn hệ **801** (Taking TK-801, Britex, Kaiser, Longtai, Fortuna hệ tương thích) đa phần **dùng chung được cụm giá đỡ chân vịt và chân vịt con lăn**. Tại TP.HCM anh em có thể tìm mua ở khu vực **đường Nguyễn Thái Bình (Q.Tân Bình)** hoặc các tiệm phụ tùng máy giày da, giá lẻ cụm chân vịt/bánh lăn thường dao động khoảng **230.000đ – 500.000đ** tùy hàng zin hay thay thế."
+        }
+      ]
+    },
+    {
+      "id": "thread-112",
+      "categoryId": "may-moc-xuong",
+      "categoryName": "Máy Móc & Sửa Chữa Xưởng",
+      "title": "Máy dập khuôn thủy lực (máy dập tay/mâm xoay) có dập được đế phíp cao su làm giày dép và da bò dày cùng lúc không?",
+      "author": "Giày Guviva & Tuấn Xibo",
+      "authorRole": "Xưởng Giày Dép Da",
+      "authorAvatar": "⚙️",
+      "createdAt": "2026-12-06T11:00:00Z",
+      "formattedDate": "06/12/2026",
+      "badge": "Máy Dập Khuôn Bế",
+      "badgeType": "solved",
+      "likes": 21,
+      "views": 310,
+      "stage": "cat-dap",
+      "stageLabel": "1. Cắt & Dập Da",
+      "content": "Mình đang tìm hiểu máy dập khuôn bế để cắt hàng loạt: ngoài dập da bò, lót ví túi thì máy dập khuôn có đủ lực dập đứt ngọt tấm đế phíp (tổng hợp cứng) làm giày dép không?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-112-1",
+          "author": "Kỹ Thuật Rập Mẫu",
+          "authorRole": "Quản Trị Xưởng • 11 năm KN",
+          "authorAvatar": "🛠️",
+          "isStaff": true,
+          "createdAt": "2026-12-06T11:25:00Z",
+          "formattedDate": "06/12/2026",
+          "content": "Dập **đế phíp giày dép** cần lực ép lớn hơn dập da túi ví khá nhiều:\n- Nếu dùng **máy dập thủy lực tay quay (Swing Arm Clicker Press) lực từ 10–20 tấn** + **khuôn bế dao thép cao 23.8mm** (dao Nhật/Đài Loan bản dày 0.71–1.05mm) và thớt nhựa PP xanh/trắng phẳng thì dập đế phíp rất ngọt.\n- Không nên dùng máy ép thủ công đòn bẩy tay cỡ nhỏ (<3 tấn) cho đế phíp cứng vì dễ cong mặt thớt và không đứt đều."
+        }
+      ]
+    },
+    {
+      "id": "thread-113",
+      "categoryId": "son-canh",
+      "categoryName": "Sơn Viền & Xử Lý Cạnh",
+      "title": "Kỹ thuật đan viền thủ công (hand edge-braiding) trên đồ da: Vì sao tốn nhiều thời gian và lưu ý chọn dây da đan không bị xoắn đứt?",
+      "author": "Diên Ngọc",
+      "authorRole": "Nghệ Nhân Đồ Da Thủ Công",
+      "authorAvatar": "🎨",
+      "createdAt": "2026-12-07T16:00:00Z",
+      "formattedDate": "07/12/2026",
+      "badge": "Kỹ Thuật Thủ Công",
+      "badgeType": "solved",
+      "likes": 31,
+      "views": 405,
+      "stage": "hoan-thien",
+      "stageLabel": "5. Sơn Cạnh & Hoàn Thiện",
+      "content": "Nhiều bạn mới hay thắc mắc đan viền thủ công (thay cho may chỉ hoặc sơn cạnh) khác gì và tại sao tốn nhiều công sức vậy? Mình chia sẻ lại những điểm cốt lõi để anh em tập đan viền (kiểu Mexican Round Braid / Double Loop) ra mép tròn đều và chắc chắn.",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-113-1",
+          "author": "Kỹ Thuật Rập Mẫu",
+          "authorRole": "Quản Trị Xưởng • 11 năm KN",
+          "authorAvatar": "🛠️",
+          "isStaff": true,
+          "createdAt": "2026-12-07T16:25:00Z",
+          "formattedDate": "07/12/2026",
+          "content": "Đan viền thủ công vừa bảo vệ mép da chống sờn vĩnh viễn vừa tạo điểm nhấn cổ điển:\n1. **Chọn dây đan (lace):** ưu tiên dây da dê hoặc kangaroo bản **2.5–3.0mm** đã lạng mỏng đều **0.6–0.8mm** (dai và ít giãn hơn da bò vụn).\n2. **Đục lỗ dẹt (slit punch):** khoảng cách lỗ đều tay, mép lỗ cách cạnh da khoảng **4–5mm**.\n3. **Canh lực rút:** mỗi vòng đan phải rút đều lực và vuốt phẳng mặt dây để các mắt đan xếp khít nhau, không bị xoắn mặt trái dây ra ngoài."
+        }
+      ]
+    },
+    {
+      "id": "thread-114",
+      "categoryId": "ky-thuat-may",
+      "categoryName": "Kỹ Thuật May & Đục",
+      "title": "Làm ốp lưng điện thoại da thật chạm khắc: Nên dùng keo gì dán cố định lên phôi ốp và có bắt buộc khâu chỉ viền không?",
+      "author": "Nguyễn Hữu Minh Trí & Tí Ngô",
+      "authorRole": "Thợ Chạm Khắc Da",
+      "authorAvatar": "🧵",
+      "createdAt": "2026-12-07T09:30:00Z",
+      "formattedDate": "07/12/2026",
+      "badge": "Hỏi Đáp Nhanh",
+      "badgeType": "solved",
+      "likes": 22,
+      "views": 288,
+      "stage": "may-rap",
+      "stageLabel": "3. May Ráp & Lên Phom",
+      "content": "Khi làm ốp lưng iPhone bọc da thật chạm khắc, nhiều bạn hỏi dùng keo gì dán mặt da lên phôi ốp để dùng lâu không bị bong mép khi đút túi quần?",
+      "images": [],
+      "comments": [
+        {
+          "id": "cmt-114-1",
+          "author": "Nguyễn Hữu Minh Trí",
+          "authorRole": "Thợ Chạm Khắc Da",
+          "authorAvatar": "👨‍🎨",
+          "isStaff": false,
+          "createdAt": "2026-12-07T09:50:00Z",
+          "formattedDate": "07/12/2026",
+          "content": "Keo chỉ đóng vai trò định vị tạm lúc ghép (có thể dùng keo gốc nước hoặc keo vàng/B7000 tùy chất liệu phôi nhựa/TPU), **bước quan trọng nhất là khâu chỉ chạy viền xung quanh mép** để khóa chặt tấm da vào phôi ốp thì mới bền vĩnh viễn không bao giờ bung mép."
+        }
+      ]
+    },
     {
       "id": "thread-106",
       "categoryId": "may-moc-xuong",
