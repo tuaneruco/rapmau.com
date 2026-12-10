@@ -1009,9 +1009,10 @@ body {
 }
 
 .ws-quick-btn.active .ws-count,
+.ws-cat-btn.active .ws-count,
 .cat-pill.active .cat-pill-count {
-  background: var(--accent-gold);
-  color: #1c130c;
+  background: #fde68a;
+  color: #1c130c !important;
 }
 
 .ws-count-green {
@@ -2553,6 +2554,12 @@ body {
   gap: 6px;
 }
 
+.float-ask {
+  background: #9a4412 !important;
+  color: #ffffff !important;
+  border-color: #fde68a !important;
+}
+
 .float-zalo {
   background: var(--accent-zalo);
   border-color: #ffffff;
@@ -2800,7 +2807,7 @@ body {
   }
 
   .brand-title {
-    font-size: 14.5px;
+    font-size: 13.5px;
     white-space: nowrap;
   }
 
@@ -2811,14 +2818,14 @@ body {
   .header-actions {
     order: 2;
     margin-left: auto;
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
   .consult-quick-btn {
-    padding: 5px 8px;
-    font-size: 11.5px;
-    gap: 5px;
+    padding: 5px 7px;
+    font-size: 11px;
+    gap: 4px;
   }
 
   .consult-quick-btn span:last-child {
@@ -2826,16 +2833,34 @@ body {
   }
 
   .consult-quick-btn::after {
-    content: "Zalo";
-    font-size: 11.5px;
+    content: "Email";
+    font-size: 11px;
     font-weight: 800;
   }
 
   .cart-btn {
-    padding: 5px 9px;
-    font-size: 11.5px;
+    padding: 5px 8px;
+    font-size: 11px;
     gap: 4px;
     white-space: nowrap;
+  }
+
+  /* Đưa lưới sản phẩm rập mẫu lên đầu trên Mobile, thanh lọc 21 danh mục xuống dưới gọn gàng */
+  .workspace-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px;
+  }
+
+  .workspace-main {
+    order: 1 !important;
+    width: 100%;
+  }
+
+  .ws-sidebar {
+    order: 2 !important;
+    width: 100%;
+    position: static !important;
   }
 
   .header-search {
