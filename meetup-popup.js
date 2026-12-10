@@ -584,7 +584,7 @@
   window.openRapmauMeetupPopup = openPopup;
 
   function shouldSkipAutoShow() {
-    if (window.location.pathname.startsWith('/admin')) return true;
+    if (window.location.pathname.startsWith('/admin') || window.location.pathname.startsWith('/b2b')) return true;
     try {
       if (sessionStorage.getItem(SS_SHOWN) === '1') return true;
       const until = Number(localStorage.getItem(LS_DISMISSED_UNTIL) || 0);

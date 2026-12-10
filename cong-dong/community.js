@@ -324,7 +324,7 @@
         </div>
 
         ${thread.stageLabel ? `<div class="thread-stage-tag">🏭 Công đoạn: ${escapeHtml(thread.stageLabel)}</div>` : ''}
-        <h2 class="thread-title" onclick="window.__toggleThreadComments('${thread.id}')">${escapeHtml(thread.title)}</h2>
+        <h2 class="thread-title"><a href="${thread.slug ? `/cong-dong/${encodeURIComponent(thread.slug)}/` : `#card-${thread.id}`}" style="color:inherit; text-decoration:none;">${escapeHtml(thread.title)}</a></h2>
         <div class="thread-excerpt">${escapeHtml(thread.content)}</div>
 
         <div class="thread-footer">

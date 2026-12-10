@@ -1,4 +1,15 @@
 :root {
+  --bg-espresso: #1c130c;
+  --bg-saddle: #3d2514;
+  --text-on-dark: #fff8eb;
+  --text-muted-on-dark: #f3e5d0;
+}
+.site-footer, .site-footer a, .site-footer p {
+  color: #f5ead8;
+}
+.topbar, .topbar a, .topbar span {
+  color: #fff8eb;
+}
   --bg-parchment: #f6f2eb;
   --bg-card: #ffffff;
   --bg-warm: #efe6d8;

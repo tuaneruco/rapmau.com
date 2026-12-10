@@ -557,6 +557,19 @@ function buildArticleJsonLd(article) {
 function applyRouteFromLocation({ initial = false } = {}) {
   const rawPath = decodeURIComponent(window.location.pathname).replace(/\/+$/, '') || '/';
   const preRoute = window.__INITIAL_ROUTE__;
+  const urlParams = new URLSearchParams(window.location.search);
+  const qParam = (urlParams.get('q') || '').trim();
+  const pageParam = Math.max(1, parseInt(urlParams.get('page') || '1', 10) || 1);
+  if (qParam) {
+    state.searchQuery = qParam;
+    const sInput = document.getElementById('globalSearchInput');
+    const cBtn = document.getElementById('clearSearchBtn');
+    if (sInput) sInput.value = qParam;
+    if (cBtn) cBtn.classList.remove('hidden');
+  }
+  if (pageParam > 1) {
+    state.visibleCount = pageParam * 24;
+  }
 
   if (preRoute?.type === 'article' || rawPath.startsWith('/bai-viet/')) {
     const slug = preRoute?.slug || rawPath.replace('/bai-viet/', '').split('/')[0];
@@ -891,6 +904,56 @@ function renderProducts() {
     loadMoreBtn.textContent = `Xem thêm mẫu rập (còn ${remain} mẫu)`;
   } else {
     loadMoreWrap.classList.add('hidden');
+  }
+
+  // Render Breadcrumb & URL-based Pagination (?page=1, ?page=2...)
+  const headingEl = document.getElementById('activeCategoryHeading');
+  if (headingEl) {
+    let bcEl = document.getElementById('catalogBreadcrumb');
+    if (!bcEl) {
+      bcEl = document.createElement('nav');
+      bcEl.id = 'catalogBreadcrumb';
+      bcEl.setAttribute('aria-label', 'Breadcrumb');
+      bcEl.style.cssText = 'font-size:12.5px; color:#64748b; margin-bottom:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;';
+      headingEl.parentNode.insertBefore(bcEl, headingEl);
+    }
+    const catObj = state.selectedCategory !== 'all' ? state.categories.find((c) => c.key === state.selectedCategory) : null;
+    const bcParts = ['<a href="/" style="color:#8b4513; text-decoration:none; font-weight:600;">Trang chủ</a>'];
+    if (catObj) {
+      bcParts.push('<span>›</span>', `<a href="/danh-muc/${catObj.slug}" style="color:#8b4513; text-decoration:none; font-weight:600;">${catObj.name}</a>`);
+    } else {
+      bcParts.push('<span>›</span>', '<span>Tất cả rập mẫu 1:1</span>');
+    }
+    if (state.searchQuery.trim()) {
+      bcParts.push('<span>›</span>', `<span>Tìm kiếm: "${state.searchQuery.trim()}"</span>`);
+    }
+    bcEl.innerHTML = bcParts.join(' ');
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / 24));
+  let pagEl = document.getElementById('catalogPaginationNav');
+  if (!pagEl && loadMoreWrap && loadMoreWrap.parentNode) {
+    pagEl = document.createElement('nav');
+    pagEl.id = 'catalogPaginationNav';
+    pagEl.setAttribute('aria-label', 'Phân trang danh sách rập');
+    pagEl.style.cssText = 'display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:12px;';
+    loadMoreWrap.parentNode.insertBefore(pagEl, loadMoreWrap.nextSibling);
+  }
+  if (pagEl) {
+    if (totalPages <= 1) {
+      pagEl.innerHTML = '';
+    } else {
+      const currentPage = Math.min(totalPages, Math.max(1, Math.ceil(state.visibleCount / 24)));
+      const basePath = window.location.pathname;
+      const qStr = state.searchQuery.trim() ? `&q=${encodeURIComponent(state.searchQuery.trim())}` : '';
+      pagEl.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1)
+        .map((pg) => {
+          const href = `${basePath}?page=${pg}${qStr}`;
+          const active = pg === currentPage;
+          return `<a href="${href}" data-page-num="${pg}" style="padding:6px 12px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none; border:1px solid ${active ? '#8b4513' : '#d6c8b6'}; background:${active ? '#8b4513' : '#fff'}; color:${active ? '#fff' : '#4a2e1b'};">Trang ${pg}</a>`;
+        })
+        .join('');
+    }
   }
 }
 
@@ -3100,19 +3163,35 @@ function bindEvents() {
     }
   });
 
-  // Tìm kiếm tức thì
+  // Tìm kiếm tức thì + đồng bộ URL ?q=... để đo lường từ khóa Analytics
   const searchInput = document.getElementById('globalSearchInput');
   const clearBtn = document.getElementById('clearSearchBtn');
+  let searchUrlTimer = null;
+  function syncSearchUrl(val) {
+    try {
+      const u = new URL(window.location.href);
+      if (val && val.trim()) {
+        u.searchParams.set('q', val.trim());
+      } else {
+        u.searchParams.delete('q');
+      }
+      u.searchParams.delete('page');
+      window.history.replaceState({}, '', u.pathname + u.search);
+    } catch {}
+  }
   searchInput.addEventListener('input', () => {
     state.searchQuery = searchInput.value;
     state.visibleCount = 24;
     clearBtn.classList.toggle('hidden', !state.searchQuery);
     renderProducts();
+    clearTimeout(searchUrlTimer);
+    searchUrlTimer = setTimeout(() => syncSearchUrl(searchInput.value), 400);
   });
   clearBtn.addEventListener('click', () => {
     searchInput.value = '';
     state.searchQuery = '';
     clearBtn.classList.add('hidden');
+    syncSearchUrl('');
     renderProducts();
   });
 
@@ -3133,10 +3212,31 @@ function bindEvents() {
   });
   document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
 
-  // Nút xem thêm
+  // Nút xem thêm & phân trang ?page=N
   document.getElementById('loadMoreBtn').addEventListener('click', () => {
     state.visibleCount += 24;
+    const pg = Math.ceil(state.visibleCount / 24);
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('page', String(pg));
+      window.history.replaceState({}, '', u.pathname + u.search);
+    } catch {}
     renderProducts();
+  });
+  document.addEventListener('click', (e) => {
+    const pgLink = e.target.closest('[data-page-num]');
+    if (!pgLink) return;
+    e.preventDefault();
+    const pg = Math.max(1, parseInt(pgLink.dataset.pageNum || '1', 10) || 1);
+    state.visibleCount = pg * 24;
+    try {
+      const u = new URL(window.location.href);
+      if (pg > 1) u.searchParams.set('page', String(pg));
+      else u.searchParams.delete('page');
+      window.history.pushState({}, '', u.pathname + u.search);
+    } catch {}
+    renderProducts();
+    document.getElementById('ban-lam-viec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // Menu Rập PDF Miễn Phí & Bộ lọc nhanh ở Sidebar trái

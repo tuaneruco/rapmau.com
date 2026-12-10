@@ -426,8 +426,33 @@ function bindStudioEvents() {
     a.click();
   });
 
-  // Lưu ảnh đã xử lý vào thẳng mã SKU trong catalog.json
-  document.getElementById('saveToCatalogSkuBtn').addEventListener('click', async () => {
+  // Chỉ hiển thị nút Lưu Đè Ảnh Chính SKU khi đã đăng nhập Admin
+  const saveSkuBtn = document.getElementById('saveToCatalogSkuBtn');
+  function getAdminSessionToken() {
+    try {
+      const raw = localStorage.getItem('rapmau_admin_auth_session_v2') || sessionStorage.getItem('rapmau_admin_auth_session_v2');
+      if (!raw) return '';
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.token ? String(parsed.token) : '';
+    } catch {
+      return '';
+    }
+  }
+  if (saveSkuBtn) {
+    if (getAdminSessionToken()) {
+      saveSkuBtn.classList.remove('hidden');
+    } else {
+      saveSkuBtn.classList.add('hidden');
+    }
+  }
+
+  // Lưu ảnh đã xử lý vào thẳng mã SKU trong catalog.json (chỉ Admin)
+  if (saveSkuBtn) saveSkuBtn.addEventListener('click', async () => {
+    const adminToken = getAdminSessionToken();
+    if (!adminToken) {
+      alert('Tính năng này chỉ dành cho Quản trị viên đã đăng nhập!');
+      return;
+    }
     if (!studioState.selectedSku) {
       alert('Vui lòng chọn 1 Mã SKU ở mục số 1 để lưu đè ảnh vào sản phẩm đó!');
       return;
@@ -436,7 +461,7 @@ function bindStudioEvents() {
     const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
     const res = await fetch('/api/save-processed-image', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': adminToken },
       body: JSON.stringify({
         sku: studioState.selectedSku,
         dataUrl,
