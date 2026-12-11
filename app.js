@@ -745,6 +745,7 @@ function getFilteredProducts() {
   const q = state.searchQuery.trim().toLowerCase();
 
   let list = state.products.filter((p) => {
+    if (p.isHidden === true) return false;
     if (state.selectedCategory !== 'all' && p.categoryKey !== state.selectedCategory) {
       return false;
     }
@@ -781,7 +782,11 @@ function getFilteredProducts() {
   } else if (state.sortFilter === 'price_desc') {
     list.sort((a, b) => getEffectiveVariant(b).price - getEffectiveVariant(a).price);
   } else {
-    list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
+    list.sort((a, b) => {
+      const homeDiff = Number(b.showOnHome !== false) - Number(a.showOnHome !== false);
+      if (homeDiff !== 0) return homeDiff;
+      return Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
+    });
   }
 
   return list;

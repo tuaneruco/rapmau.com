@@ -858,12 +858,25 @@ function renderPatternsTable() {
           <td>
             <img src="${thumb}" alt="${p.sku}" onerror="this.onerror=null;this.src='/assets/tools/pattern-placeholder.svg';" style="width:50px; height:50px; object-fit:cover; border-radius:6px; border:1px solid var(--border-soft);" />
           </td>
-          <td>
-            <strong style="color:var(--bg-saddle);">${p.sku}</strong>
-            <div style="font-size:11.5px; color:var(--text-muted);">${p.categoryShort || ''} • Khổ ${(p.paperSizes || ['A4']).join('/')}</div>
+          <td style="white-space:nowrap; min-width:126px;">
+            <strong style="color:var(--bg-saddle); white-space:nowrap;">${p.sku}</strong>
+            <div style="font-size:11.5px; color:var(--text-muted); white-space:nowrap;">${p.categoryShort || ''} • Khổ ${(p.paperSizes || ['A4']).join('/')}</div>
           </td>
           <td>
             <input type="text" class="cms-input-title" data-field="title" value="${String(p.title || '').replace(/"/g, '&quot;')}" />
+          </td>
+          <td style="white-space:nowrap;">
+            <div class="flag-checks">
+              <label class="flag-chk-lbl" title="Ẩn mẫu này khỏi website công khai">
+                <input type="checkbox" data-field="isHidden" data-flag-sku="${p.sku}" ${p.isHidden ? 'checked' : ''} /> 👁️ Ẩn
+              </label>
+              <label class="flag-chk-lbl" title="Đánh dấu mẫu nổi bật">
+                <input type="checkbox" data-field="isFeatured" data-flag-sku="${p.sku}" ${p.isFeatured ? 'checked' : ''} /> ⭐ Nổi bật
+              </label>
+              <label class="flag-chk-lbl" title="Hiển thị / ưu tiên trên trang chủ">
+                <input type="checkbox" data-field="showOnHome" data-flag-sku="${p.sku}" ${p.showOnHome !== false ? 'checked' : ''} /> 🏠 Trang chủ
+              </label>
+            </div>
           </td>
           <td>
             <input type="number" class="cms-input-sm" data-field="pdf_dxf" value="${vMap.pdf_dxf ?? 0}" />
@@ -881,7 +894,7 @@ function renderPatternsTable() {
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:nowrap;">
               <button type="button" class="btn-sm btn-add" data-save-sku="${p.sku}" title="Lưu nhanh giá & tiêu đề">💾 Lưu</button>
               <button type="button" class="btn-edit-sm" data-edit-sku="${p.sku}" title="Chỉnh sửa chi tiết, ảnh đại diện, file PDF/CAD & mô tả">✏️ Sửa</button>
-              <a href="/studio?sku=${encodeURIComponent(p.sku)}" class="btn-sm btn-detail" style="text-decoration:none; white-space:nowrap;" title="Đóng dấu Logo">
+              <a href="/rapmau-studio/?sku=${encodeURIComponent(p.sku)}" class="btn-sm btn-detail" style="text-decoration:none; white-space:nowrap;" title="Đóng dấu Logo">
                 🏷️ Logo
               </a>
               <button type="button" class="btn-danger-sm" data-delete-sku="${p.sku}" title="Xoá mẫu rập này">
@@ -1648,6 +1661,11 @@ function bindAdminEvents() {
       const sku = saveBtn.dataset.saveSku;
       const row = saveBtn.closest('tr');
       const title = row.querySelector('[data-field="title"]').value.trim();
+      const isHidden = Boolean(row.querySelector('[data-field="isHidden"]')?.checked);
+      const isFeatured = Boolean(row.querySelector('[data-field="isFeatured"]')?.checked);
+      const showOnHome = row.querySelector('[data-field="showOnHome"]')
+        ? Boolean(row.querySelector('[data-field="showOnHome"]').checked)
+        : true;
       const variantPrices = {
         pdf_dxf: Number(row.querySelector('[data-field="pdf_dxf"]').value) || 0,
         rap_giay: Number(row.querySelector('[data-field="rap_giay"]').value) || 0,
@@ -1658,6 +1676,9 @@ function bindAdminEvents() {
       const idx = adminState.products.findIndex((p) => p.sku === sku);
       if (idx !== -1) {
         adminState.products[idx].title = title;
+        adminState.products[idx].isHidden = isHidden;
+        adminState.products[idx].isFeatured = isFeatured;
+        adminState.products[idx].showOnHome = showOnHome;
         for (const v of adminState.products[idx].variants || []) {
           if (variantPrices[v.id] !== undefined) v.price = variantPrices[v.id];
         }
@@ -1671,7 +1692,7 @@ function bindAdminEvents() {
           await fetch(`/api/product/${encodeURIComponent(sku)}`, {
             method: 'PUT',
             headers: getAuthHeaders(),
-            body: JSON.stringify({ title, variantPrices })
+            body: JSON.stringify({ title, variantPrices, isHidden, isFeatured, showOnHome })
           });
         } catch {
           // offline fallback
@@ -1725,6 +1746,37 @@ function bindAdminEvents() {
       renderPatternsTable();
       showToast(`🗑️ Đã xoá mẫu rập ${sku}!`);
     }
+  });
+
+  // Lưu ngay khi tích chọn Ẩn / Nổi bật / Trang chủ
+  document.getElementById('adminProductsTableBody').addEventListener('change', async (e) => {
+    const chk = e.target.closest('input[data-flag-sku]');
+    if (!chk) return;
+    const sku = chk.dataset.flagSku;
+    const field = chk.dataset.field;
+    if (!['isHidden', 'isFeatured', 'showOnHome'].includes(field)) return;
+
+    const idx = adminState.products.findIndex((p) => p.sku === sku);
+    if (idx !== -1) {
+      adminState.products[idx][field] = Boolean(chk.checked);
+      adminState.products[idx]._editedAt = Date.now();
+    }
+
+    if (adminState.isLocalBackend) {
+      try {
+        await fetch(`/api/product/${encodeURIComponent(sku)}`, {
+          method: 'PUT',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ [field]: Boolean(chk.checked) })
+        });
+      } catch {
+        // offline fallback
+      }
+    }
+
+    syncCatalogStatsAndPersistLocal();
+    const labelMap = { isHidden: 'Ẩn', isFeatured: 'Nổi bật', showOnHome: 'Trang chủ' };
+    showToast(`✅ Đã cập nhật "${labelMap[field]}" cho ${sku}`);
   });
 
   // Xoá hàng loạt mẫu rập đã chọn

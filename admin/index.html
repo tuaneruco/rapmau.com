@@ -68,13 +68,14 @@
       color: #fff;
     }
     .admin-nav-btn.active {
-      background: var(--accent-gold);
-      color: #1e140d;
+      background: #f59e0b !important;
+      color: #1c130c !important;
       font-weight: 800;
     }
     .admin-main {
-      padding: 26px 32px;
-      overflow-x: auto;
+      padding: 24px 28px;
+      min-width: 0;
+      overflow-x: hidden;
     }
     .admin-topbar {
       display: flex;
@@ -123,6 +124,7 @@
     }
     .cms-table {
       width: 100%;
+      min-width: 1180px;
       border-collapse: collapse;
       font-size: 13px;
     }
@@ -142,7 +144,7 @@
       z-index: 2;
     }
     .cms-input-sm {
-      width: 92px;
+      width: 88px;
       padding: 6px 8px;
       border: 1px solid var(--border-stitch);
       border-radius: 6px;
@@ -151,12 +153,33 @@
     }
     .cms-input-title {
       width: 100%;
-      min-width: 200px;
+      min-width: 240px;
       padding: 6px 8px;
       border: 1px solid var(--border-stitch);
       border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
+    }
+    .flag-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .flag-chk-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3a291b;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .flag-chk-lbl input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--bg-saddle, #4a321f);
+      cursor: pointer;
     }
     .btn-danger-sm {
       background: #fee2e2;
@@ -569,7 +592,7 @@
             />
           </div>
 
-          <div style="max-height:620px; overflow-y:auto; border:1px solid var(--border-soft); border-radius:10px;">
+          <div style="max-height:640px; overflow:auto; border:1px solid var(--border-soft); border-radius:10px;">
             <table class="cms-table">
               <thead>
                 <tr>
@@ -577,13 +600,14 @@
                     <input type="checkbox" id="selectAllPatternsChk" class="chk-row" title="Chọn tất cả mẫu đang hiển thị" />
                   </th>
                   <th>Ảnh</th>
-                  <th>Mã SKU / Danh mục</th>
-                  <th>Tên Sản Phẩm Hiển Thị Trên Web</th>
+                  <th style="min-width:126px;">Mã SKU / Danh mục</th>
+                  <th style="min-width:250px;">Tên Sản Phẩm Hiển Thị Trên Web</th>
+                  <th style="min-width:128px;">Hiển thị</th>
                   <th>Giá PDF/DXF (0 = Free)</th>
                   <th>Giá Khuôn Sắt</th>
                   <th>Giá Rập Mica</th>
                   <th>Giá Khuôn Bế</th>
-                  <th>Thao Tác (Lưu / Xoá)</th>
+                  <th style="min-width:230px;">Thao Tác (Lưu / Xoá)</th>
                 </tr>
               </thead>
               <tbody id="adminProductsTableBody"></tbody>
@@ -1563,7 +1587,7 @@
 
   <div id="adminToast" class="toast-bar hidden">✅ Đã lưu thay đổi thành công!</div>
 
-  <script type="module" src="/admin.js"></script>
+  <script type="module" src="/admin.js?v=20261211"></script>
 <script src="/assets/protect.js"></script>
 </body>
 </html>
