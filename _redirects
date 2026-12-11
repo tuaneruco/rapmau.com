@@ -1,4 +1,1 @@
 # Static routing managed via pre-rendered directories
-/studio /rapmau-studio/ 301
-/studio/ /rapmau-studio/ 301
-/studio.html /rapmau-studio/ 301

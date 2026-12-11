@@ -279,18 +279,6 @@ body {
   color: #fff;
 }
 
-.hq-pill-studio {
-  background: #fde68a;
-  color: #78350f;
-  border-color: #d97706;
-}
-
-.hq-pill-studio:hover {
-  background: #d97706;
-  color: #fff;
-  border-color: #d97706;
-}
-
 .hq-pill-forum {
   display: inline-flex;
   align-items: center;
@@ -879,17 +867,6 @@ body {
   background: var(--bg-saddle);
   border-color: var(--bg-saddle);
   color: #ffffff;
-}
-
-.ws-hub-btn.ws-hub-link {
-  background: #fef9c3;
-  border-color: #eab308;
-  color: #713f12;
-}
-
-.ws-hub-btn.ws-hub-link:hover {
-  background: #fde047;
-  color: #1c130c;
 }
 
 .ws-hub-ico {

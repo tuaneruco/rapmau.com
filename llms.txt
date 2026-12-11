@@ -1,13 +1,12 @@
 # RAPMAU.COM — Thư Viện Rập Mẫu Đồ Da 1:1 & Cộng Đồng Nghề Da Việt Nam
 
-> Nền tảng chia sẻ miễn phí 253+ rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF), 25 đầu sách/giáo trình nghề da, công cụ RAPMAU Studio AI, diễn đàn 106+ chủ đề kỹ thuật xưởng và kết nối gia công Khuôn Bế, Khuôn Sắt, Khuôn Mica, Khuôn In 3D, Khuôn In Logo.
+> Kho 254 rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF) với danh mục mẫu dùng thử miễn phí, 25 đầu sách/giáo trình nghề da, diễn đàn 114 chủ đề kỹ thuật xưởng và kết nối gia công Khuôn Bế, Khuôn Sắt, Khuôn Mica, Khuôn In 3D, Khuôn In Logo.
 
 ## Các khu vực chính
-- [Trang chủ & Kho 254 Rập Mẫu 1:1](https://www.rapmau.com/): Tải miễn phí file PDF/DXF tỷ lệ 1:1, yêu cầu báo giá nhanh khuôn gia công.
+- [Trang chủ & Kho 254 Rập Mẫu 1:1](https://www.rapmau.com/): Tải miễn phí các mẫu dùng thử PDF/DXF tỷ lệ 1:1, yêu cầu báo giá nhanh file rập & khuôn gia công.
 - [Diễn Đàn Hỏi Đáp Nghề Da](https://www.rapmau.com/cong-dong/): Thảo luận kỹ thuật may, đục, máy lạng da, máy trụ, sơn cạnh.
 - [Cẩm Nang Kỹ Thuật Đồ Da (AEO/FAQ)](https://www.rapmau.com/bai-viet): Hướng dẫn in rập 1:1, quy đổi bước đục & cỡ chỉ, tính Pia da thuộc.
 - [Xưởng B2B & Gia Công Khuôn](https://www.rapmau.com/b2b/): Kết nối xưởng sản xuất OEM/ODM và nhà cung cấp khuôn bế, khuôn sắt, mica, in 3D, dấu đồng logo.
-- [RAPMAU Studio AI](https://www.rapmau.com/rapmau-studio/): Tách nền ảnh sản phẩm, in chìm logo & nén ảnh trực tiếp trên trình duyệt.
 
 ## 21 Danh mục Rập Mẫu Đồ Da
 - [Rập Ví Da (Wallet & Cardholder) (65 mẫu)](https://www.rapmau.com/danh-muc/rap-vi-da)

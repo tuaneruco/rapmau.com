@@ -905,10 +905,7 @@ function renderPatternsTable() {
             <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px; min-width:112px;">
               <button type="button" class="btn-sm btn-add" style="padding:4px 6px; font-size:11.5px;" data-save-sku="${p.sku}" title="Lưu nhanh giá & tiêu đề">💾 Lưu</button>
               <button type="button" class="btn-edit-sm" style="padding:4px 6px; font-size:11.5px;" data-edit-sku="${p.sku}" title="Chỉnh sửa chi tiết, ảnh đại diện, file PDF/CAD & mô tả">✏️ Sửa</button>
-              <a href="/rapmau-studio/?sku=${encodeURIComponent(p.sku)}" class="btn-sm btn-detail" style="padding:4px 6px; font-size:11.5px; text-decoration:none; text-align:center;" title="Đóng dấu Logo">
-                🏷️ Logo
-              </a>
-              <button type="button" class="btn-danger-sm" style="padding:4px 6px; font-size:11.5px;" data-delete-sku="${p.sku}" title="Xoá mẫu rập này">
+              <button type="button" class="btn-danger-sm" style="padding:4px 6px; font-size:11.5px; grid-column:span 2;" data-delete-sku="${p.sku}" title="Xoá mẫu rập này">
                 🗑️ Xoá
               </button>
             </div>
