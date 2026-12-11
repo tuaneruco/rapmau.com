@@ -1,15 +1,4 @@
 :root {
-  --bg-espresso: #1c130c;
-  --bg-saddle: #3d2514;
-  --text-on-dark: #fff8eb;
-  --text-muted-on-dark: #f3e5d0;
-}
-.site-footer, .site-footer a, .site-footer p {
-  color: #f5ead8;
-}
-.topbar, .topbar a, .topbar span {
-  color: #fff8eb;
-}
   --bg-parchment: #f6f2eb;
   --bg-card: #ffffff;
   --bg-warm: #efe6d8;
@@ -18,6 +7,8 @@
   --text-main: #21150c;
   --text-muted: #6b5440;
   --text-light: #f8f1e7;
+  --text-on-dark: #fff8eb;
+  --text-muted-on-dark: #f3e5d0;
   --accent-leather: #a85418;
   --accent-leather-hover: #8a410f;
   --accent-amber: #d97706;
@@ -32,6 +23,13 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+}
+
+.site-footer, .site-footer a, .site-footer p {
+  color: #f5ead8;
+}
+.topbar, .topbar a, .topbar span {
+  color: #fff8eb;
 }
 
 * {
@@ -282,9 +280,9 @@ body {
 }
 
 .hq-pill-studio {
-  background: #fef3c7;
-  color: #92400e;
-  border-color: #f59e0b;
+  background: #fde68a;
+  color: #78350f;
+  border-color: #d97706;
 }
 
 .hq-pill-studio:hover {
@@ -3284,6 +3282,7 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 18px;
+  align-items: start;
 }
 
 .aeo-faq-item {
