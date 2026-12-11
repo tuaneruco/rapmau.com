@@ -1645,9 +1645,13 @@ function addPatternToCart(sku, variantId) {
   if (!product) return;
   const variant = getEffectiveVariant(product, variantId);
 
-  // Nếu là File PDF Miễn Phí (0đ) -> mở thẳng cửa sổ tải file ngay lập tức!
-  if (variant.id === 'pdf_dxf' && variant.price === 0) {
+  // Nếu là mẫu Dùng thử miễn phí -> mở thẳng cửa sổ tải file ngay lập tức!
+  if (variant.id === 'pdf_dxf' && product.isTrialFree === true) {
     openInstantFreeDownloadModal(product);
+    return;
+  }
+  if (Number(variant.price) <= 0) {
+    openQuickQuoteModal(product.sku, variant.id);
     return;
   }
 
@@ -3133,8 +3137,8 @@ function bindEvents() {
     openQuickQuoteModal(rfqTrigger.dataset.sku || '', rfqTrigger.dataset.openRfq || 'khuon_be');
   });
 
-  // Sự kiện uỷ quyền trên lưới Dụng cụ & Phụ kiện
-  document.getElementById('toolsGrid').addEventListener('click', (e) => {
+  // Sự kiện uỷ quyền trên lưới Dụng cụ & Phụ kiện (nếu tồn tại)
+  document.getElementById('toolsGrid')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     if (btn.dataset.action === 'add-tool') {
