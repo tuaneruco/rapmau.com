@@ -640,12 +640,13 @@ function hydrateSiteMetadata() {
   if (stats) {
     document.getElementById('navTotalPatterns').textContent = stats.totalPatterns;
     document.getElementById('navFreeCount').textContent = stats.freePatternsCount;
-    document.getElementById('navToolsCount').textContent = stats.totalToolsAndAccessories;
+    const navToolsEl = document.getElementById('navToolsCount');
+    if (navToolsEl) navToolsEl.textContent = stats.totalToolsAndAccessories;
     const fbCountEl = document.getElementById('navFreeBooksCount');
     if (fbCountEl) fbCountEl.textContent = stats.freeBooksCount || state.freeBooks.length;
     const artCountEl = document.getElementById('navArticlesCount');
     if (artCountEl) artCountEl.textContent = state.articles.length || 8;
-    document.getElementById('statPatterns').textContent = `${stats.totalPatterns}+`;
+    document.getElementById('statPatterns').textContent = `${stats.totalPatterns}`;
     document.getElementById('statCategories').textContent = stats.totalCategories;
   }
   if (site) {
@@ -1154,6 +1155,7 @@ function openZaloBookModal(bookId) {
 
 function renderTools() {
   const grid = document.getElementById('toolsGrid');
+  if (!grid) return;
   const allTab = document.querySelector('#toolsFilterTabs .tool-tab[data-toolcat="all"]');
   if (allTab) {
     allTab.textContent = `Tất cả (${state.accessories.length})`;
@@ -1458,35 +1460,6 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <!-- 7. PHỤ KIỆN & DỤNG CỤ BÁN KÈM (ĐẶT Ở CUỐI CÙNG ĐỂ KHÔNG ĐẨY NÚT MUA XUỐNG DƯỚI) -->
-      <div class="detail-cross-sell-bottom">
-        <div class="cross-sell-box">
-          <strong style="font-size:14px; color:var(--bg-saddle); display:block; margin-bottom:8px;">
-            🛠️ Phụ Kiện &amp; Dụng Cụ Cơ Bản Khuyên Dùng Cho Mẫu ${product.sku}:
-          </strong>
-          <div class="cross-sell-grid">
-            ${matchingTools
-              .map(
-                (t) => `
-              <div class="cross-sell-item">
-                <div style="flex:1; min-width:0;">
-                  <strong style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</strong>
-                  <div style="font-size:12px; color:var(--accent-leather); font-weight:700;">${formatVND(t.price)}</div>
-                </div>
-                <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
-                  <a href="${t.shopeeUrl || 'https://shopee.vn/dathungleather'}" target="_blank" rel="noopener noreferrer" style="background:#ee4d2d; color:#fff; font-size:11px; font-weight:700; padding:4px 8px; border-radius:4px; text-decoration:none; display:inline-flex; align-items:center; gap:2px;" title="Mua trên Shopee">Shopee</a>
-                  <button type="button" class="btn-sm btn-detail" data-action="add-tool" data-id="${t.id}">
-                    + Mua kèm
-                  </button>
-                </div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
       </div>
     </div>
   `;
