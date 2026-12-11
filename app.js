@@ -40,17 +40,14 @@ const VARIANT_LABELS = {
 };
 
 function formatVND(amount) {
-  if (amount === 0) return 'Miễn phí (0đ)';
+  if (!amount || Number(amount) <= 0) return 'Giá liên hệ';
   return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
 }
 
 function formatVariantPrice(variant) {
-  if (!variant) return 'Miễn phí (0đ)';
+  if (!variant) return 'Giá liên hệ';
   const amount = Number(variant.price) || 0;
-  if (variant.id === 'rap_giay' || variant.id === 'rap_mica' || variant.id === 'khuon_be') {
-    return amount > 0 ? formatVND(amount) : 'Giá liên hệ';
-  }
-  return formatVND(amount);
+  return amount > 0 ? formatVND(amount) : 'Giá liên hệ';
 }
 
 function safeMediaUrl(rawUrl, fallback = '/assets/tools/pattern-placeholder.svg') {
