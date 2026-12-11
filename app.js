@@ -350,9 +350,9 @@ async function initApp() {
 }
 
 const DEFAULT_SEO = {
-  title: 'RAPMAU.COM — Rập Mẫu Đồ Da PDF/DXF, Khuôn Sắt, Rập Mica, Khuôn Bế & Dụng Cụ Làm Đồ Da',
+  title: 'RAPMAU.COM — Kho 254 Rập Mẫu Đồ Da 1:1 (PDF/DXF), Khuôn Sắt, Rập Mica & Khuôn Bế',
   description:
-    'Kho kiến thức nghề da, rập PDF/DXF tỷ lệ 1:1 miễn phí, công cụ chế tác và diễn đàn kỹ thuật đồ da. Kết nối xưởng gia công, nhà cung cấp & khách hàng B2B qua Email: info@rapmau.com.',
+    'Kho 254 rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF), gia công Khuôn Sắt, Rập Mica 2mm, Khuôn Bế thép, 25 sách nghề da & diễn đàn 114 chủ đề kỹ thuật xưởng. Liên hệ: info@rapmau.com.',
   canonical: 'https://www.rapmau.com/',
   h1Html:
     'Chọn <span class="text-accent">rập PDF/DXF</span>, <span class="text-accent">khuôn sắt</span>, <span class="text-accent">rập mica</span> hoặc <span class="text-accent">khuôn theo mẫu</span>'
@@ -1988,7 +1988,7 @@ function openCartModal() {
     content.innerHTML = `
       <div style="text-align:center; padding:36px 16px;">
         <h3 style="color:var(--bg-saddle); margin-bottom:8px;">Giỏ hàng của bạn đang trống</h3>
-        <p style="color:var(--text-muted); margin-bottom:18px;">Hãy chọn mẫu rập PDF/DXF, Khuôn Sắt, Rập Mica hoặc Dụng cụ làm đồ da để bắt đầu.</p>
+        <p style="color:var(--text-muted); margin-bottom:18px;">Hãy chọn mẫu rập PDF/DXF dùng thử, Khuôn Sắt, Rập Mica hoặc Khuôn Bế để bắt đầu.</p>
         <button type="button" class="btn btn-primary" id="closeEmptyCartBtn">Tiếp tục chọn mẫu rập</button>
       </div>
     `;
@@ -2052,14 +2052,14 @@ function openCartModal() {
           <label>Phương thức xử lý</label>
           <select id="chkMethod">
             <option value="email_b2b">Kết nối qua Email info@rapmau.com (Tải file ngay &amp; nhận báo giá gia công)</option>
-            ${hasPhysical ? '<option value="cod">Thanh toán khi nhận hàng (COD cho Khuôn Sắt / Mica / Dụng cụ)</option>' : ''}
+            ${hasPhysical ? '<option value="cod">Thanh toán khi nhận hàng (COD cho Khuôn Sắt / Rập Mica / Khuôn Bế)</option>' : ''}
           </select>
         </div>
       </div>
       ${
         hasPhysical
           ? `<div class="form-field">
-              <label>Địa chỉ nhận hàng (Dành cho Khuôn Sắt / Rập Mica / Khuôn / Dụng cụ) *</label>
+              <label>Địa chỉ nhận hàng (Dành cho Khuôn Sắt / Rập Mica / Khuôn Bế) *</label>
               <input type="text" id="chkAddress" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành..." />
              </div>`
           : ''
@@ -2164,7 +2164,7 @@ function renderOrderSuccessView(order, orderedItems) {
       <div class="vietqr-box" style="justify-content:center; text-align:center; padding:16px;">
         <div>
           <span class="sku-badge">KẾT NỐI XỬ LÝ QUA EMAIL</span>
-          <h4 style="margin:8px 0 6px; color:var(--bg-saddle);">Xác Nhận Báo Giá Gia Công / Dụng Cụ</h4>
+          <h4 style="margin:8px 0 6px; color:var(--bg-saddle);">Xác Nhận Yêu Cầu Báo Giá Rập &amp; Khuôn Mẫu</h4>
           <p style="font-size:13.5px; margin-bottom:10px;">
             Tổng giá trị dự kiến: <strong style="color:var(--accent-leather); font-size:17px;">${formatVND(order.totalAmount)}</strong> • Mã tham chiếu: <strong style="background:#fef3c7; padding:2px 6px; border-radius:4px;">${order.orderCode}</strong>
           </p>
@@ -2535,32 +2535,7 @@ function openArticleModal(slug, { pushUrl = true } = {}) {
       `
       : '';
 
-  const relatedToolsHtml =
-    relatedTools.length > 0
-      ? `
-        <div class="detail-cross-sell-bottom" style="margin-top:22px;">
-          <div class="cross-sell-header">
-            <strong>🛠️ Dụng Cụ &amp; Nguyên Liệu Liên Quan Trong Bài Viết</strong>
-            <span>Đặt kèm để thực hành ngay tại nhà</span>
-          </div>
-          <div class="cross-sell-grid">
-            ${relatedTools
-              .map(
-                (t) => `
-              <div class="cross-sell-card">
-                <div class="csc-info">
-                  <strong>${t.name}</strong>
-                  <span>${formatVND(t.price)} / ${t.unit || 'bộ'}</span>
-                </div>
-                <button type="button" class="btn btn-primary btn-sm" data-art-add-tool="${t.id}">+ Thêm giỏ</button>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      `
-      : '';
+  const relatedToolsHtml = '';
 
   const contentEl = document.getElementById('articleModalContent');
   contentEl.innerHTML = `

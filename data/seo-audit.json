@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T09:22:13.024976",
+  "generatedAt": "2026-12-11T10:01:16.660043",
   "totalPages": 289,
   "avgScore": 100.0,
   "aioAssets": {
@@ -62,6 +62,7 @@
       "h2Count": 7,
       "h3Count": 25,
       "schemas": [
+        "Organization",
         "WebSite",
         "FAQPage"
       ],
