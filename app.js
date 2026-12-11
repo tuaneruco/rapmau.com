@@ -823,7 +823,7 @@ function renderProducts() {
   grid.innerHTML = slice
     .map((p) => {
       const activeVar = getEffectiveVariant(p);
-      const isFree = activeVar.id === 'pdf_dxf' && activeVar.price === 0;
+      const isFree = false;
       const thumb = safeMediaUrl((p.images && p.images[0]) || p.primaryImage, '/assets/tools/pattern-placeholder.svg');
       const sizeText = p.paperSizes.join('/');
 
@@ -833,7 +833,7 @@ function renderProducts() {
             <img src="${thumb}" alt="${p.title}" loading="lazy" onerror="this.src='/assets/tools/pattern-placeholder.svg'" />
             <div class="card-badges-top">
               <span class="sku-badge">${p.sku}</span>
-              ${p.isFreePdf ? '<span class="free-badge">🎁 FREE PDF</span>' : `<span class="size-badge">Khổ ${sizeText}</span>`}
+              <span class="size-badge">Khổ ${sizeText}</span>
             </div>
             <div class="card-meta-bottom">
               <span class="meta-chip">📄 ${p.pdfCount} PDF${p.cadCount ? ` + ${p.cadCount} CAD` : ''}</span>
@@ -1210,13 +1210,15 @@ function renderTools() {
             <div class="card-footer">
               <div class="price-block">
                 <span class="price-current">${formatVND(item.price)}</span>
-                <span class="price-variant-label">Giá gốc: <del>${formatVND(item.originalPrice)}</del></span>
+                ${Number(item.originalPrice) > 0 && Number(item.price) > 0 ? `<span class="price-variant-label">Giá gốc: <del>${formatVND(item.originalPrice)}</del></span>` : '<span class="price-variant-label">Liên hệ nhận báo giá sỉ/lẻ</span>'}
               </div>
               <div class="card-actions">
                 ${item.images.length > 1 ? `<button type="button" class="btn-sm btn-detail" data-action="tool-detail" data-id="${item.id}">Xem ${item.images.length} ảnh</button>` : ''}
-                <button type="button" class="btn-sm btn-add" data-action="add-tool" data-id="${item.id}">
-                  + Thêm vào giỏ
-                </button>
+                ${
+                  Number(item.price) <= 0
+                    ? `<button type="button" class="btn-sm btn-add" data-open-rfq="khuon_be" data-sku="${item.sku} — ${item.title}">📩 Báo giá nhanh</button>`
+                    : `<button type="button" class="btn-sm btn-add" data-action="add-tool" data-id="${item.id}">+ Thêm vào giỏ</button>`
+                }
               </div>
             </div>
             <div class="tool-affiliate-links" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
@@ -1297,7 +1299,7 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
     ? uploadedBlobUrlCache[rawFirstPdf] ||
       (rawFirstPdf.startsWith('data:') ? dataUrlToBlobUrl(rawFirstPdf) : safeMediaUrl(rawFirstPdf, ''))
     : '';
-  const isFreePdf = activeVar.id === 'pdf_dxf' && activeVar.price === 0;
+  const isFreePdf = false;
   let currentImgIdx = 0;
 
   content.innerHTML = `
