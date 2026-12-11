@@ -827,8 +827,10 @@ function updateSelectedToolsCounter() {
 function getFilteredPatterns() {
   const q = adminState.searchQuery.trim().toLowerCase();
   const lockedVendorId = getActiveVendorId();
+  const onlyTrial = Boolean(document.getElementById('adminOnlyTrialChk')?.checked);
   return adminState.products.filter((p) => {
     if (lockedVendorId && (p.vendorId || 'rapmau') !== lockedVendorId) return false;
+    if (onlyTrial && p.isTrialFree !== true) return false;
     if (adminState.selectedCat !== 'all' && p.categoryKey !== adminState.selectedCat) return false;
     if (q) {
       const hay = `${p.sku} ${p.title} ${p.categoryShort} ${p.folderPath || ''}`.toLowerCase();
@@ -856,11 +858,11 @@ function renderPatternsTable() {
             <input type="checkbox" class="chk-row pat-row-chk" data-check-sku="${p.sku}" ${checked} />
           </td>
           <td>
-            <img src="${thumb}" alt="${p.sku}" onerror="this.onerror=null;this.src='/assets/tools/pattern-placeholder.svg';" style="width:50px; height:50px; object-fit:cover; border-radius:6px; border:1px solid var(--border-soft);" />
+            <img src="${thumb}" alt="${p.sku}" onerror="this.onerror=null;this.src='/assets/tools/pattern-placeholder.svg';" style="width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid var(--border-soft);" />
           </td>
-          <td style="white-space:nowrap; min-width:126px;">
-            <strong style="color:var(--bg-saddle); white-space:nowrap;">${p.sku}</strong>
-            <div style="font-size:11.5px; color:var(--text-muted); white-space:nowrap;">${p.categoryShort || ''} • Khổ ${(p.paperSizes || ['A4']).join('/')}</div>
+          <td style="white-space:nowrap;">
+            <strong style="color:var(--bg-saddle); font-size:12px;">${p.sku}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${p.categoryShort || ''} • ${(p.paperSizes || ['A4']).join('/')}</div>
           </td>
           <td>
             <input type="text" class="cms-input-title" data-field="title" value="${String(p.title || '').replace(/"/g, '&quot;')}" />
@@ -875,6 +877,9 @@ function renderPatternsTable() {
               </label>
               <label class="flag-chk-lbl" title="Hiển thị / ưu tiên trên trang chủ">
                 <input type="checkbox" data-field="showOnHome" data-flag-sku="${p.sku}" ${p.showOnHome !== false ? 'checked' : ''} /> 🏠 Trang chủ
+              </label>
+              <label class="flag-chk-lbl" title="Đưa vào danh mục Mẫu Dùng Thử Miễn Phí cho khách tải thử">
+                <input type="checkbox" data-field="isTrialFree" data-flag-sku="${p.sku}" ${p.isTrialFree ? 'checked' : ''} /> 🎁 Dùng thử
               </label>
             </div>
           </td>
@@ -891,13 +896,13 @@ function renderPatternsTable() {
             <input type="text" class="cms-input-sm" data-field="khuon_be" value="${Number(vMap.khuon_be) > 0 ? vMap.khuon_be : 'Giá liên hệ'}" />
           </td>
           <td>
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:nowrap;">
-              <button type="button" class="btn-sm btn-add" data-save-sku="${p.sku}" title="Lưu nhanh giá & tiêu đề">💾 Lưu</button>
-              <button type="button" class="btn-edit-sm" data-edit-sku="${p.sku}" title="Chỉnh sửa chi tiết, ảnh đại diện, file PDF/CAD & mô tả">✏️ Sửa</button>
-              <a href="/rapmau-studio/?sku=${encodeURIComponent(p.sku)}" class="btn-sm btn-detail" style="text-decoration:none; white-space:nowrap;" title="Đóng dấu Logo">
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px; min-width:112px;">
+              <button type="button" class="btn-sm btn-add" style="padding:4px 6px; font-size:11.5px;" data-save-sku="${p.sku}" title="Lưu nhanh giá & tiêu đề">💾 Lưu</button>
+              <button type="button" class="btn-edit-sm" style="padding:4px 6px; font-size:11.5px;" data-edit-sku="${p.sku}" title="Chỉnh sửa chi tiết, ảnh đại diện, file PDF/CAD & mô tả">✏️ Sửa</button>
+              <a href="/rapmau-studio/?sku=${encodeURIComponent(p.sku)}" class="btn-sm btn-detail" style="padding:4px 6px; font-size:11.5px; text-decoration:none; text-align:center;" title="Đóng dấu Logo">
                 🏷️ Logo
               </a>
-              <button type="button" class="btn-danger-sm" data-delete-sku="${p.sku}" title="Xoá mẫu rập này">
+              <button type="button" class="btn-danger-sm" style="padding:4px 6px; font-size:11.5px;" data-delete-sku="${p.sku}" title="Xoá mẫu rập này">
                 🗑️ Xoá
               </button>
             </div>
@@ -1666,6 +1671,7 @@ function bindAdminEvents() {
       const showOnHome = row.querySelector('[data-field="showOnHome"]')
         ? Boolean(row.querySelector('[data-field="showOnHome"]').checked)
         : true;
+      const isTrialFree = Boolean(row.querySelector('[data-field="isTrialFree"]')?.checked);
       const variantPrices = {
         pdf_dxf: Number(row.querySelector('[data-field="pdf_dxf"]').value) || 0,
         rap_giay: Number(row.querySelector('[data-field="rap_giay"]').value) || 0,
@@ -1679,6 +1685,7 @@ function bindAdminEvents() {
         adminState.products[idx].isHidden = isHidden;
         adminState.products[idx].isFeatured = isFeatured;
         adminState.products[idx].showOnHome = showOnHome;
+        adminState.products[idx].isTrialFree = isTrialFree;
         for (const v of adminState.products[idx].variants || []) {
           if (variantPrices[v.id] !== undefined) v.price = variantPrices[v.id];
         }
@@ -1692,7 +1699,7 @@ function bindAdminEvents() {
           await fetch(`/api/product/${encodeURIComponent(sku)}`, {
             method: 'PUT',
             headers: getAuthHeaders(),
-            body: JSON.stringify({ title, variantPrices, isHidden, isFeatured, showOnHome })
+            body: JSON.stringify({ title, variantPrices, isHidden, isFeatured, showOnHome, isTrialFree })
           });
         } catch {
           // offline fallback
@@ -1748,13 +1755,17 @@ function bindAdminEvents() {
     }
   });
 
-  // Lưu ngay khi tích chọn Ẩn / Nổi bật / Trang chủ
+  // Lưu ngay khi tích chọn Ẩn / Nổi bật / Trang chủ / Dùng thử
+  document.getElementById('adminOnlyTrialChk')?.addEventListener('change', () => {
+    renderPatternsTable();
+  });
+
   document.getElementById('adminProductsTableBody').addEventListener('change', async (e) => {
     const chk = e.target.closest('input[data-flag-sku]');
     if (!chk) return;
     const sku = chk.dataset.flagSku;
     const field = chk.dataset.field;
-    if (!['isHidden', 'isFeatured', 'showOnHome'].includes(field)) return;
+    if (!['isHidden', 'isFeatured', 'showOnHome', 'isTrialFree'].includes(field)) return;
 
     const idx = adminState.products.findIndex((p) => p.sku === sku);
     if (idx !== -1) {
@@ -1775,7 +1786,7 @@ function bindAdminEvents() {
     }
 
     syncCatalogStatsAndPersistLocal();
-    const labelMap = { isHidden: 'Ẩn', isFeatured: 'Nổi bật', showOnHome: 'Trang chủ' };
+    const labelMap = { isHidden: 'Ẩn', isFeatured: 'Nổi bật', showOnHome: 'Trang chủ', isTrialFree: 'Dùng thử' };
     showToast(`✅ Đã cập nhật "${labelMap[field]}" cho ${sku}`);
   });
 

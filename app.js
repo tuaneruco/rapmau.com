@@ -648,6 +648,11 @@ function hydrateSiteMetadata() {
     if (artCountEl) artCountEl.textContent = state.articles.length || 8;
     document.getElementById('statPatterns').textContent = `${stats.totalPatterns}`;
     document.getElementById('statCategories').textContent = stats.totalCategories;
+    const trialEl = document.getElementById('navTrialCount');
+    if (trialEl) {
+      const trialCount = state.products.filter((p) => p.isTrialFree === true && p.isHidden !== true).length;
+      trialEl.textContent = trialCount;
+    }
   }
   if (site) {
     const emailStr = site.email || 'info@rapmau.com';
@@ -688,10 +693,15 @@ function renderCategoryPills() {
   let html = '';
 
   if (!query) {
+    const trialTotal = state.products.filter((p) => p.isTrialFree === true && p.isHidden !== true).length;
     html += `
       <button type="button" class="cat-pill ${state.selectedCategory === 'all' ? 'active' : ''}" data-cat="all">
         <span>Tất cả 21 danh mục</span>
         <span class="cat-pill-count">${total}</span>
+      </button>
+      <button type="button" class="cat-pill ${state.selectedCategory === 'trial_free' ? 'active' : ''}" data-cat="trial_free" style="border-color:#f59e0b; background:${state.selectedCategory === 'trial_free' ? '' : '#fffbeb'};">
+        <span>🎁 Mẫu Dùng Thử (Miễn Phí)</span>
+        <span class="cat-pill-count" style="background:#dcfce7; color:#15803d;">${trialTotal}</span>
       </button>
     `;
   }
@@ -721,6 +731,8 @@ function renderCategoryPills() {
   if (headingEl) {
     if (state.selectedCategory === 'all') {
       headingEl.textContent = 'Tất cả mẫu rập đồ da';
+    } else if (state.selectedCategory === 'trial_free') {
+      headingEl.textContent = '🎁 Mẫu Rập Dùng Thử Miễn Phí';
     } else {
       const found = state.categories.find((c) => c.key === state.selectedCategory);
       headingEl.textContent = found ? found.name : state.selectedCategory;
@@ -747,7 +759,9 @@ function getFilteredProducts() {
 
   let list = state.products.filter((p) => {
     if (p.isHidden === true) return false;
-    if (state.selectedCategory !== 'all' && p.categoryKey !== state.selectedCategory) {
+    if (state.selectedCategory === 'trial_free') {
+      if (p.isTrialFree !== true) return false;
+    } else if (state.selectedCategory !== 'all' && p.categoryKey !== state.selectedCategory) {
       return false;
     }
 
@@ -759,6 +773,7 @@ function getFilteredProducts() {
       }
     }
 
+    if (state.specialFilter === 'trial' && p.isTrialFree !== true) return false;
     if (state.specialFilter === 'free' && !p.isFreePdf) return false;
     if (
       state.specialFilter === 'with_photo' &&
