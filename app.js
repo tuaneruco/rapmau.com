@@ -44,10 +44,12 @@ function formatVND(amount) {
   return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
 }
 
-function formatVariantPrice(variant) {
+function formatVariantPrice(variant, product = null) {
   if (!variant) return 'Giá liên hệ';
-  const amount = Number(variant.price) || 0;
-  return amount > 0 ? formatVND(amount) : 'Giá liên hệ';
+  if (product && product.isTrialFree === true && variant.id === 'pdf_dxf') {
+    return 'Miễn phí (0đ)';
+  }
+  return 'Giá liên hệ';
 }
 
 function safeMediaUrl(rawUrl, fallback = '/assets/tools/pattern-placeholder.svg') {
@@ -286,9 +288,14 @@ async function initApp() {
       data = overrideData;
       if (staticCatalog && Array.isArray(staticCatalog.products)) {
         const staticBySku = new Map(staticCatalog.products.map((p) => [p.sku, p]));
+        const needsPriceSync = data._pricePolicyVersion !== '20261211';
         for (const cur of data.products) {
           const st = staticBySku.get(cur.sku);
           if (!st) continue;
+          if (needsPriceSync && Array.isArray(st.variants)) {
+            cur.variants = JSON.parse(JSON.stringify(st.variants));
+            cur.isFreePdf = false;
+          }
           if (!cur._editedAt) {
             const firstImg = (cur.images && cur.images[0]) || '';
             if (!firstImg.startsWith('data:') && !firstImg.startsWith('/media/uploads/')) {
@@ -313,6 +320,7 @@ async function initApp() {
           }
         }
         data.oversizedMedia = staticCatalog.oversizedMedia || data.oversizedMedia || {};
+        data._pricePolicyVersion = '20261211';
       }
     }
 
@@ -844,7 +852,7 @@ function renderProducts() {
   grid.innerHTML = slice
     .map((p) => {
       const activeVar = getEffectiveVariant(p);
-      const isFree = false;
+      const isFree = Boolean(p.isTrialFree === true && activeVar.id === 'pdf_dxf');
       const thumb = safeMediaUrl((p.images && p.images[0]) || p.primaryImage, '/assets/tools/pattern-placeholder.svg');
       const sizeText = p.paperSizes.join('/');
 
@@ -854,6 +862,7 @@ function renderProducts() {
             <img src="${thumb}" alt="${p.title}" loading="lazy" onerror="this.src='/assets/tools/pattern-placeholder.svg'" />
             <div class="card-badges-top">
               <span class="sku-badge">${p.sku}</span>
+              ${p.isTrialFree === true ? '<span class="free-badge" style="background:#15803d; color:#fff;">🎁 DÙNG THỬ</span>' : ''}
               <span class="size-badge">Khổ ${sizeText}</span>
             </div>
             <div class="card-meta-bottom">
@@ -894,8 +903,8 @@ function renderProducts() {
 
             <div class="card-footer">
               <div class="price-block">
-                <span class="price-current ${isFree ? 'is-free' : ''}">${formatVariantPrice(activeVar)}</span>
-                <span class="price-variant-label">${activeVar.shortLabel} • ${activeVar.badge}</span>
+                <span class="price-current ${isFree ? 'is-free' : ''}">${formatVariantPrice(activeVar, p)}</span>
+                <span class="price-variant-label">${activeVar.shortLabel} • ${isFree ? 'Dùng thử miễn phí' : activeVar.id === 'pdf_dxf' ? 'Báo giá theo yêu cầu' : activeVar.badge}</span>
               </div>
               <div class="card-actions">
                 <button type="button" class="btn-sm btn-detail" data-action="detail" data-sku="${p.sku}">
@@ -903,10 +912,8 @@ function renderProducts() {
                 </button>
                 ${
                   isFree
-                    ? `<button type="button" class="btn-sm btn-add" data-action="add-cart" data-sku="${p.sku}" data-var="${activeVar.id}">⬇ Tải Free</button>`
-                    : Number(activeVar.price) <= 0
-                      ? `<button type="button" class="btn-sm btn-add" data-action="quick-rfq" data-sku="${p.sku}" data-var="${activeVar.id}">📩 Báo giá nhanh</button>`
-                      : `<button type="button" class="btn-sm btn-add" data-action="add-cart" data-sku="${p.sku}" data-var="${activeVar.id}">+ Chọn mua</button>`
+                    ? `<button type="button" class="btn-sm btn-add" data-action="add-cart" data-sku="${p.sku}" data-var="${activeVar.id}">⬇ Tải miễn phí</button>`
+                    : `<button type="button" class="btn-sm btn-add" data-action="quick-rfq" data-sku="${p.sku}" data-var="${activeVar.id}">📩 Báo giá nhanh</button>`
                 }
               </div>
             </div>
@@ -1321,7 +1328,7 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
     ? uploadedBlobUrlCache[rawFirstPdf] ||
       (rawFirstPdf.startsWith('data:') ? dataUrlToBlobUrl(rawFirstPdf) : safeMediaUrl(rawFirstPdf, ''))
     : '';
-  const isFreePdf = false;
+  const isFreePdf = Boolean(product.isTrialFree === true && activeVar.id === 'pdf_dxf');
   let currentImgIdx = 0;
 
   content.innerHTML = `
@@ -1388,10 +1395,9 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
           <div style="font-size:12px; color:var(--text-muted); font-weight:700;">GIÁ BIẾN THỂ ĐANG CHỌN (${activeVar.shortLabel.toUpperCase()}):</div>
           <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:4px;">
             <span style="font-size:28px; font-weight:900; color:${isFreePdf ? 'var(--accent-green)' : 'var(--accent-leather)'};">
-              ${formatVariantPrice(activeVar)}
+              ${formatVariantPrice(activeVar, product)}
             </span>
-            ${Number(activeVar.originalPrice) > 0 && Number(activeVar.price) > 0 ? `<del style="color:var(--text-muted); font-size:14px;">${formatVND(activeVar.originalPrice)}</del>` : ''}
-            <span class="vm-badge" style="background:var(--bg-saddle); color:#fde68a;">${activeVar.badge}</span>
+            <span class="vm-badge" style="background:var(--bg-saddle); color:#fde68a;">${isFreePdf ? 'Dùng thử miễn phí' : activeVar.id === 'pdf_dxf' ? 'Báo giá theo yêu cầu' : activeVar.badge}</span>
           </div>
           <p style="font-size:13px; color:var(--text-main); margin-top:6px;">${activeVar.description}</p>
         </div>
@@ -1412,7 +1418,7 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
               >
                 <div class="dvo-top">
                   <span>${v.shortLabel}</span>
-                  <span class="dvo-price">${formatVariantPrice(v)}</span>
+                  <span class="dvo-price">${formatVariantPrice(v, product)}</span>
                 </div>
                 <div class="dvo-lead">${v.leadTime}</div>
               </button>
@@ -1425,10 +1431,8 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
         <div class="detail-cta-row">
           ${
             isFreePdf
-              ? `<button type="button" class="btn btn-primary detail-buy-btn" data-action="add-cart-modal" data-sku="${product.sku}" data-var="${activeVar.id}">⬇ Tải File PDF Miễn Phí Ngay</button>`
-              : Number(activeVar.price) <= 0
-                ? `<button type="button" class="btn btn-primary detail-buy-btn" data-action="quick-rfq-modal" data-sku="${product.sku}" data-var="${activeVar.id}">📩 Yêu Cầu Báo Giá Nhanh (${activeVar.shortLabel})</button>`
-                : `<button type="button" class="btn btn-primary detail-buy-btn" data-action="add-cart-modal" data-sku="${product.sku}" data-var="${activeVar.id}">🛒 Đặt Mua ${activeVar.shortLabel} Ngay</button>`
+              ? `<button type="button" class="btn btn-primary detail-buy-btn" data-action="add-cart-modal" data-sku="${product.sku}" data-var="${activeVar.id}">⬇ Tải Miễn Phí Ngay</button>`
+              : `<button type="button" class="btn btn-primary detail-buy-btn" data-action="quick-rfq-modal" data-sku="${product.sku}" data-var="${activeVar.id}">📩 Yêu Cầu Báo Giá Nhanh (${activeVar.shortLabel})</button>`
           }
           <button
             type="button"

@@ -633,12 +633,17 @@ async function initAdmin() {
     }
     // Nếu có sản phẩm nào trong static chưa có và chưa bị xoá chủ đích
     const deletedSkus = new Set(savedOverride._deletedPatternSkus || []);
+    const needsPriceSync = savedOverride._pricePolicyVersion !== '20261211';
     for (const staticProd of catData.products || []) {
       if (staticProd && staticProd.sku && !seenSkus.has(staticProd.sku) && !deletedSkus.has(staticProd.sku)) {
         mergedProducts.push(staticProd);
       } else if (staticProd && staticProd.sku && overrideProdMap.has(staticProd.sku)) {
         // Nếu bản lưu cũ bị lỗi đường dẫn NFD hoặc thiếu ảnh gốc, tự động đồng bộ đường dẫn NFC chuẩn nếu chưa sửa ảnh
         const cur = overrideProdMap.get(staticProd.sku);
+        if (needsPriceSync && Array.isArray(staticProd.variants)) {
+          cur.variants = JSON.parse(JSON.stringify(staticProd.variants));
+          cur.isFreePdf = false;
+        }
         if (!cur._editedAt) {
           cur.images = staticProd.images;
           cur.pdfFiles = staticProd.pdfFiles;
@@ -650,6 +655,7 @@ async function initAdmin() {
     catData = {
       ...catData,
       ...savedOverride,
+      _pricePolicyVersion: '20261211',
       products: mergedProducts
     };
   } else if (adminState.isLocalBackend) {
