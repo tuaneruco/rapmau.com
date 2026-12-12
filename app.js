@@ -271,8 +271,13 @@ async function initApp() {
 
     let staticCatalog = null;
     if (!fromApi) {
-      const staticRes = await fetch('/data/catalog.json?v=' + Date.now()).catch(() => fetch('/data/catalog.json'));
-      staticCatalog = await staticRes.json();
+      const listRes = await fetch('/data/catalog-list.json?v=20261212').catch(() => null);
+      if (listRes && listRes.ok) {
+        staticCatalog = await listRes.json();
+      } else {
+        const staticRes = await fetch('/data/catalog.json?v=' + Date.now()).catch(() => fetch('/data/catalog.json'));
+        staticCatalog = await staticRes.json();
+      }
       data = staticCatalog;
     }
 
@@ -573,6 +578,13 @@ function buildArticleJsonLd(article) {
   };
 }
 
+function toggleHomeSectionsVisibility(showHomeSections) {
+  ['nhan-sach-mien-phi', 'cam-nang-bai-viet', 'chinh-sach-cam-ket'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', !showHomeSections);
+  });
+}
+
 function applyRouteFromLocation({ initial = false } = {}) {
   const rawPath = decodeURIComponent(window.location.pathname).replace(/\/+$/, '') || '/';
   const preRoute = window.__INITIAL_ROUTE__;
@@ -624,6 +636,7 @@ function applyRouteFromLocation({ initial = false } = {}) {
   }
 
   if (preRoute?.type === 'category' || rawPath.startsWith('/danh-muc/')) {
+    toggleHomeSectionsVisibility(true);
     const slug = preRoute?.slug || rawPath.replace('/danh-muc/', '').split('/')[0];
     const foundCat = state.categories.find((c) => c.slug === slug || c.key === slug);
     if (foundCat) {
@@ -635,6 +648,7 @@ function applyRouteFromLocation({ initial = false } = {}) {
   }
 
   if (preRoute?.type === 'product' || rawPath.startsWith('/rap-mau/')) {
+    toggleHomeSectionsVisibility(false);
     const slug = preRoute?.slug || rawPath.replace('/rap-mau/', '').split('/')[0];
     const foundProd = state.products.find(
       (p) => p.slug === slug || p.sku.toLowerCase() === slug.toLowerCase()
@@ -652,6 +666,7 @@ function applyRouteFromLocation({ initial = false } = {}) {
     }
   }
 
+  toggleHomeSectionsVisibility(true);
   state.selectedCategory = 'all';
   document.getElementById('productModalBackdrop')?.classList.add('hidden');
   syncCategorySeoAndUrl('all', { pushUrl: false });
@@ -1299,14 +1314,27 @@ function renderTools() {
 function closeProductModal({ restoreUrl = true } = {}) {
   const backdrop = document.getElementById('productModalBackdrop');
   if (backdrop) backdrop.classList.add('hidden');
+  toggleHomeSectionsVisibility(true);
   if (restoreUrl) {
     syncCategorySeoAndUrl(state.selectedCategory, { pushUrl: true });
   }
 }
 
-function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThumbs = false } = {}) {
+async function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThumbs = false } = {}) {
   const product = state.products.find((p) => p.sku === sku);
   if (!product) return;
+  if (!product._detailLoaded) {
+    try {
+      const skuRes = await fetch(`/data/sku/${encodeURIComponent(sku)}.json`);
+      if (skuRes.ok) {
+        const fullProd = await skuRes.json();
+        Object.assign(product, fullProd, { _detailLoaded: true });
+      }
+    } catch {
+      // fallback to list fields
+    }
+    product._detailLoaded = true;
+  }
 
   const activeVar = getEffectiveVariant(product, preferredVariantId);
   const backdrop = document.getElementById('productModalBackdrop');
@@ -2614,6 +2642,7 @@ function closeArticleModal({ restoreUrl = true } = {}) {
 }
 
 function resetAllFilters() {
+  toggleHomeSectionsVisibility(true);
   state.selectedCategory = 'all';
   state.paperSizeFilter = 'all';
   state.specialFilter = 'all';
