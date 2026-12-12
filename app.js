@@ -46,8 +46,12 @@ function formatVND(amount) {
 
 function formatVariantPrice(variant, product = null) {
   if (!variant) return 'Giá liên hệ';
+  const priceMode = (state.catalog && state.catalog.site && state.catalog.site.priceMode) || 'contact';
+  if (priceMode !== 'contact' && Number(variant.price) > 0) {
+    return formatVND(variant.price);
+  }
   if (product && product.isTrialFree === true && variant.id === 'pdf_dxf') {
-    return 'Miễn phí (0đ)';
+    return 'Dùng thử miễn phí';
   }
   return 'Giá liên hệ';
 }
@@ -399,20 +403,29 @@ function buildProductJsonLd(product) {
     ? product.images[0]
     : `https://www.rapmau.com${encodeURI(product.images[0] || '/assets/brand/hero-workbench.jpg')}`;
 
-  return {
+  const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
     sku: product.sku,
     mpn: product.sku,
     image: [imgUrl],
-    description: `${product.title} chuẩn tỷ lệ 1:1 (Khổ ${product.paperSizes.join('/')}). Độ dày da khuyên dùng: ${product.leatherThickness}, bước đục: ${product.chiselPitch}. Cung cấp đủ 4 phiên bản: File PDF/DXF, Khuôn Sắt, Rập Mica 2mm và Khuôn Bế Thép tại www.rapmau.com.`,
+    description: `${product.title} chuẩn tỷ lệ 1:1 (Khổ ${(product.paperSizes || ['A4']).join('/')}). Độ dày da khuyên dùng: ${product.leatherThickness}, bước đục: ${product.chiselPitch}. Cung cấp đủ 4 phiên bản: File PDF/DXF, Khuôn Sắt, Rập Mica 2mm và Khuôn Bế Thép tại www.rapmau.com.`,
     brand: {
       '@type': 'Brand',
       name: 'RAPMAU.COM'
     },
     category: product.categoryName,
-    offers: {
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Khổ giấy', value: (product.paperSizes || ['A4']).join('/') },
+      { '@type': 'PropertyValue', name: 'Độ dày da', value: product.leatherThickness || '1.4mm - 1.8mm' },
+      { '@type': 'PropertyValue', name: 'Bước đục', value: product.chiselPitch || '3.38mm' },
+      { '@type': 'PropertyValue', name: 'Số chi tiết', value: product.pieceCount || 'Đủ chi tiết 1:1' }
+    ]
+  };
+  const priceMode = (state.catalog && state.catalog.site && state.catalog.site.priceMode) || 'contact';
+  if (priceMode !== 'contact') {
+    schema.offers = {
       '@type': 'AggregateOffer',
       url: prodUrl,
       priceCurrency: 'VND',
@@ -429,8 +442,9 @@ function buildProductJsonLd(product) {
         availability: 'https://schema.org/InStock',
         url: prodUrl
       }))
-    }
-  };
+    };
+  }
+  return schema;
 }
 
 function buildCategoryJsonLd(catObj, catProducts) {
@@ -1720,7 +1734,7 @@ function openInstantFreeDownloadModal(product) {
 
   content.innerHTML = `
     <div style="text-align:center; padding: 12px;">
-      <span class="free-badge" style="font-size:13px; padding:5px 12px;">🎁 RẬP PDF MIỄN PHÍ 0Đ TỪ WWW.RAPMAU.COM</span>
+      <span class="free-badge" style="font-size:13px; padding:5px 12px;">🎁 MẪU RẬP DÙNG THỬ TỪ WWW.RAPMAU.COM</span>
       <h2 style="margin:12px 0 6px; color:var(--bg-saddle);">${product.title}</h2>
       <p style="font-size:14px; color:var(--text-muted); margin-bottom:18px;">
         Bản vẽ chuẩn tỷ lệ 1:1 (Khổ ${product.paperSizes.join('/')}). Hãy chọn chế độ in <strong>Actual Size / 100%</strong> khi in ra giấy.
@@ -2572,7 +2586,7 @@ function openArticleModal(slug, { pushUrl = true } = {}) {
 
       <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; background:#f8f4ec; padding:14px 16px; border-radius:12px; border:1px solid var(--border-soft);">
         <div>
-          <strong style="color:var(--bg-saddle);">Cần kết nối xưởng gia công hoặc tải ${state.products.length}+ Rập PDF Miễn Phí?</strong>
+          <strong style="color:var(--bg-saddle);">Cần kết nối xưởng gia công hoặc báo giá ${state.products.length} mẫu rập chuẩn 1:1?</strong>
           <div style="font-size:12.5px; color:var(--text-muted);">Gửi Email về info@rapmau.com hoặc trao đổi trực tiếp trên Diễn Đàn Nghề Da.</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
