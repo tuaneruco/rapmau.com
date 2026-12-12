@@ -398,7 +398,7 @@ function buildProductJsonLd(product) {
   const prices = product.variants.map((v) => v.price).filter((p) => p >= 0);
   const lowPrice = Math.min(...prices);
   const highPrice = Math.max(...prices);
-  const prodUrl = `https://www.rapmau.com/rap-mau/${product.slug}`;
+  const prodUrl = `https://www.rapmau.com/rap-mau/${product.slug}/`;
   const imgUrl = product.images[0]?.startsWith('http')
     ? product.images[0]
     : `https://www.rapmau.com${encodeURI(product.images[0] || '/assets/brand/hero-workbench.jpg')}`;
@@ -448,7 +448,7 @@ function buildProductJsonLd(product) {
 }
 
 function buildCategoryJsonLd(catObj, catProducts) {
-  const catUrl = `https://www.rapmau.com/danh-muc/${catObj.slug}`;
+  const catUrl = `https://www.rapmau.com/danh-muc/${catObj.slug}/`;
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -461,7 +461,7 @@ function buildCategoryJsonLd(catObj, catProducts) {
       itemListElement: catProducts.slice(0, 20).map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `https://www.rapmau.com/rap-mau/${p.slug}`,
+        url: `https://www.rapmau.com/rap-mau/${p.slug}/`,
         name: p.title
       }))
     }
@@ -485,7 +485,7 @@ function syncCategorySeoAndUrl(catKey, { pushUrl = true } = {}) {
 
   const catObj = state.categories.find((c) => c.key === catKey || c.slug === catKey);
   if (!catObj) return;
-  const targetPath = `/danh-muc/${catObj.slug}`;
+  const targetPath = `/danh-muc/${catObj.slug}/`;
   if (pushUrl && window.location.pathname !== targetPath) {
     window.history.pushState({ type: 'category', catKey: catObj.key }, '', targetPath);
   }
@@ -500,7 +500,7 @@ function syncCategorySeoAndUrl(catKey, { pushUrl = true } = {}) {
 }
 
 function buildArticleJsonLd(article) {
-  const artUrl = `https://www.rapmau.com/bai-viet/${article.slug}`;
+  const artUrl = `https://www.rapmau.com/bai-viet/${article.slug}/`;
   const imgUrl = article.image?.startsWith('http')
     ? article.image
     : `https://www.rapmau.com${encodeURI(article.image || '/assets/brand/hero-workbench.jpg')}`;
@@ -536,7 +536,7 @@ function buildArticleJsonLd(article) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Trang chủ RAPMAU.COM', item: 'https://www.rapmau.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Cẩm Nang Kỹ Thuật Đồ Da', item: 'https://www.rapmau.com/bai-viet' },
+        { '@type': 'ListItem', position: 2, name: 'Cẩm Nang Kỹ Thuật Đồ Da', item: 'https://www.rapmau.com/bai-viet/' },
         { '@type': 'ListItem', position: 3, name: article.title, item: artUrl }
       ]
     }
@@ -605,14 +605,14 @@ function applyRouteFromLocation({ initial = false } = {}) {
     }
   }
 
-  if (preRoute?.type === 'articles_hub' || rawPath === '/bai-viet') {
+  if (preRoute?.type === 'articles_hub' || rawPath === '/bai-viet' || rawPath === '/bai-viet/') {
     state.visibleArticlesCount = 999;
     state.showAllFaqs = true;
     document.getElementById('articleModalBackdrop')?.classList.add('hidden');
     setDocumentMeta({
       title: 'Cẩm Nang Kỹ Thuật Làm Đồ Da Handmade, In Rập 1:1 & Bảng Quy Đổi Thông Số | RAPMAU.COM',
       description: 'Hệ thống bài viết chuyên sâu và hỏi đáp trực tiếp (AEO/FAQ) về cách in rập PDF tỷ lệ 1:1, chọn đục lỗ & cỡ chỉ sáp, định mức Pia da thuộc và quy trình làm đồ da.',
-      canonical: 'https://www.rapmau.com/bai-viet',
+      canonical: 'https://www.rapmau.com/bai-viet/',
       h1Text: 'Cẩm Nang Kỹ Thuật Làm Đồ Da & Hỏi Đáp Chuẩn Xưởng'
     });
     if (initial) {
@@ -1313,7 +1313,7 @@ function openProductModal(sku, preferredVariantId, { pushUrl = true, showAllThum
   const content = document.getElementById('productModalContent');
 
   // Cập nhật URL & SEO + Schema.org Product/Offer cho sản phẩm đang mở
-  const targetProdPath = `/rap-mau/${product.slug}`;
+  const targetProdPath = `/rap-mau/${product.slug}/`;
   if (pushUrl && window.location.pathname !== targetProdPath) {
     window.history.pushState({ type: 'product', sku: product.sku }, '', targetProdPath);
   }
@@ -2499,7 +2499,7 @@ function openArticleModal(slug, { pushUrl = true } = {}) {
   const art = state.articles.find((a) => a.slug === slug || a.id === slug);
   if (!art) return;
 
-  const targetPath = `/bai-viet/${art.slug}`;
+  const targetPath = `/bai-viet/${art.slug}/`;
   if (pushUrl && window.location.pathname !== targetPath) {
     window.history.pushState({ type: 'article', slug: art.slug }, '', targetPath);
   }
