@@ -1,67 +1,5 @@
 const CMS_OVERRIDE_KEY = 'rapmau_cms_catalog_override_v4';
-const ADMIN_SESSION_KEY = 'rapmau_admin_auth_session_v2';
-const ADMIN_CUSTOM_CRED_KEY = 'rapmau_admin_custom_cred';
-const DEFAULT_ADMIN_USERS = ['admin', 'tuaneruco'];
-const DEFAULT_ADMIN_PASS_HASH = '48c43ece1d2eff3d2bb7f4fd1788b1833033229c129ffeb9a4b4834f0ac781b4';
-
-const DEFAULT_VENDORS_FALLBACK = [
-  {
-    id: 'vendor-admin',
-    vendorId: 'all',
-    vendorName: 'Quản Trị Tổng RAPMAU.COM (Mr.Tuan)',
-    username: 'admin',
-    passwordHash: '48c43ece1d2eff3d2bb7f4fd1788b1833033229c129ffeb9a4b4834f0ac781b4',
-    role: 'super_admin',
-    skuPrefix: 'RM',
-    phone: '0971.463.768',
-    website: 'https://www.rapmau.com',
-    allowPatterns: true,
-    allowTools: true,
-    active: true
-  },
-  {
-    id: 'vendor-phukien',
-    vendorId: 'phukienlamdoda',
-    vendorName: 'Phụ Kiện Làm Đồ Da',
-    username: 'phukienlamdoda',
-    passwordHash: '353e16de6a8cf9d6a7362eb8fcbf92c80629d8b1421f6194d9775e7d2f6423a1',
-    role: 'vendor',
-    skuPrefix: 'PK',
-    phone: '0938.369.234',
-    website: 'https://phukienlamdoda.com',
-    allowPatterns: false,
-    allowTools: true,
-    active: true
-  },
-  {
-    id: 'vendor-dathung',
-    vendorId: 'dathungleather',
-    vendorName: 'Đạt Hưng Leather',
-    username: 'dathungleather',
-    passwordHash: '4dab4b5e842fedcec306f836049ae55a3cb8341f71857ddd40afd5d82d3d216d',
-    role: 'vendor',
-    skuPrefix: 'DH',
-    phone: '0936.298.765',
-    website: 'https://shopee.vn/dathungleather',
-    allowPatterns: false,
-    allowTools: true,
-    active: true
-  },
-  {
-    id: 'vendor-rapmau',
-    vendorId: 'rapmau',
-    vendorName: 'Xưởng RAPMAU.COM',
-    username: 'xuongrapmau',
-    passwordHash: '6334f540fbc1e6e1b02ef2276e92ca449498472bb9fbbcd96ad75b68e5a87f79',
-    role: 'vendor',
-    skuPrefix: 'DC',
-    phone: '0971.463.768',
-    website: 'https://www.rapmau.com',
-    allowPatterns: true,
-    allowTools: true,
-    active: true
-  }
-];
+const ADMIN_SESSION_KEY = 'rapmau_admin_auth_session_v3';
 
 const adminState = {
   catalog: null,
@@ -255,7 +193,7 @@ function syncCatalogStatsAndPersistLocal() {
   adminState.catalog.products = adminState.products;
   adminState.catalog.accessories = adminState.accessories;
   adminState.catalog.freeBooks = adminState.freeBooks;
-  adminState.catalog.vendors = adminState.vendors;
+  delete adminState.catalog.vendors;
   adminState.catalog._localUpdatedAt = Date.now();
 
   const counts = {};
@@ -289,7 +227,7 @@ async function verifyAdminCredentials(username, password) {
   const cleanUser = String(username || '').trim().toLowerCase();
   const cleanPass = String(password || '');
 
-  // 1. Thử xác thực qua API Server (nếu đang chạy server.mjs)
+  // Xác thực qua API Server (không xác thực mật khẩu phía trình duyệt)
   try {
     const res = await fetch('/api/admin/login', {
       method: 'POST',
@@ -311,82 +249,18 @@ async function verifyAdminCredentials(username, password) {
           token: data.token
         };
       }
-    } else if (res.status === 401) {
+    } else if (res.status === 401 || res.status === 429) {
       const errData = await res.json().catch(() => ({}));
       return { ok: false, error: errData.error || 'Sai tài khoản hoặc mật khẩu đăng nhập!' };
     }
   } catch {
-    // Offline / Cloudflare static mode
+    // Backend unavailable
   }
 
-  // 2. Xác thực trực tiếp trên trình duyệt (Cloudflare Pages static mode)
-  const inputHash = await sha256HexBrowser(cleanPass);
-
-  // Kiểm tra danh sách Nhà cung cấp & Admin trong adminState.vendors
-  const vendorList =
-    adminState.vendors && adminState.vendors.length
-      ? adminState.vendors
-      : DEFAULT_VENDORS_FALLBACK;
-
-  for (const v of vendorList) {
-    if (v.active === false) continue;
-    if (String(v.username || '').toLowerCase() === cleanUser) {
-      const expectedHash = v.passwordHash || '';
-      if (expectedHash && inputHash === expectedHash) {
-        return {
-          ok: true,
-          username: v.username,
-          role: v.role || 'vendor',
-          vendorId: v.vendorId || 'rapmau',
-          vendorName: v.vendorName || v.username,
-          allowPatterns: Boolean(v.allowPatterns),
-          allowTools: v.allowTools !== false,
-          token: inputHash
-        };
-      }
-      return { ok: false, error: 'Sai mật khẩu của tài khoản Nhà cung cấp / Quản trị!' };
-    }
-  }
-
-  // Kiểm tra tài khoản Super Admin dự phòng
-  const customCredRaw = localStorage.getItem(ADMIN_CUSTOM_CRED_KEY);
-  if (customCredRaw) {
-    try {
-      const customCred = JSON.parse(customCredRaw);
-      const validUser =
-        cleanUser === String(customCred.username || 'admin').toLowerCase() ||
-        DEFAULT_ADMIN_USERS.includes(cleanUser);
-      if (validUser && inputHash === customCred.passwordHash) {
-        return {
-          ok: true,
-          username: customCred.username || cleanUser,
-          role: 'super_admin',
-          vendorId: 'all',
-          vendorName: 'Quản Trị Tổng RAPMAU.COM',
-          allowPatterns: true,
-          allowTools: true,
-          token: inputHash
-        };
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  if (DEFAULT_ADMIN_USERS.includes(cleanUser) && inputHash === DEFAULT_ADMIN_PASS_HASH) {
-    return {
-      ok: true,
-      username: cleanUser,
-      role: 'super_admin',
-      vendorId: 'all',
-      vendorName: 'Quản Trị Tổng RAPMAU.COM',
-      allowPatterns: true,
-      allowTools: true,
-      token: DEFAULT_ADMIN_PASS_HASH
-    };
-  }
-
-  return { ok: false, error: 'Sai tên đăng nhập hoặc mật khẩu!' };
+  return {
+    ok: false,
+    error: 'Hệ thống quản trị chỉ xác thực phía server hoặc qua Cloudflare Access (Zero Trust).'
+  };
 }
 
 function activateTab(tabId) {
@@ -683,8 +557,18 @@ async function initAdmin() {
   adminState.freeBooks = catData.freeBooks || [];
   adminState.articles = catData.articles || [];
   adminState.b2b = catData.b2b || {};
-  adminState.vendors =
-    catData.vendors && catData.vendors.length ? catData.vendors : DEFAULT_VENDORS_FALLBACK;
+  adminState.vendors = [];
+  if (adminState.isLocalBackend) {
+    try {
+      const vRes = await fetch('/api/vendors', { headers: getAuthHeaders() });
+      if (vRes.ok) {
+        const vData = await vRes.json();
+        adminState.vendors = vData.vendors || [];
+      }
+    } catch {
+      // ignore
+    }
+  }
   adminState.orders = Array.from(orderMap.values());
   adminState.consultations = admData.consultations || [];
 
@@ -2598,16 +2482,12 @@ function bindAdminEvents() {
         showToast('❌ Vui lòng nhập mật khẩu cho tài khoản thành viên mới!', true);
         return;
       }
-      const pwdHash = password
-        ? await sha256HexBrowser(password)
-        : adminState.vendors[existingIdx].passwordHash || DEFAULT_ADMIN_PASS_HASH;
 
       const newVendorObj = {
         id: existingIdx !== -1 ? adminState.vendors[existingIdx].id : `vendor-${Date.now()}`,
         vendorId,
         vendorName,
         username,
-        passwordHash: pwdHash,
         role: selectedRole,
         skuPrefix,
         phone,
@@ -3272,34 +3152,22 @@ function bindAdminEvents() {
     }
 
     try {
-      await fetch('/api/admin/change-password', {
+      const res = await fetch('/api/admin/change-password', {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify({ currentPassword, newUsername: targetUsername, newPassword })
       });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        showToast(`❌ ${err.error || 'Không thể đổi mật khẩu trên server'}`, true);
+        return;
+      }
     } catch {
-      // offline fallback
+      showToast('❌ Cần kết nối backend server để đổi mật khẩu!', true);
+      return;
     }
 
-    const newHash = await sha256HexBrowser(newPassword);
-    const vIdx = adminState.vendors.findIndex(
-      (v) =>
-        String(v.username || '').toLowerCase() === currentUsername.toLowerCase() ||
-        (!isVendorSession() && v.role === 'super_admin')
-    );
-    if (vIdx !== -1) {
-      adminState.vendors[vIdx].username = targetUsername;
-      adminState.vendors[vIdx].passwordHash = newHash;
-    }
-    if (!isVendorSession()) {
-      localStorage.setItem(
-        ADMIN_CUSTOM_CRED_KEY,
-        JSON.stringify({ username: targetUsername, passwordHash: newHash })
-      );
-    }
-    syncCatalogStatsAndPersistLocal();
     renderVendorsTable();
-    setAuthSession({ ...(sess || check), username: targetUsername, token: newHash }, true);
     e.target.reset();
     document.getElementById('pwdNewUsername').value = targetUsername;
     showToast(`🔑 Đã cập nhật tài khoản [${targetUsername}] và mật khẩu thành công!`);
