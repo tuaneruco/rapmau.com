@@ -1,46 +1,51 @@
-# RAPMAU.COM — Thư Viện Rập Mẫu Đồ Da 1:1 & Cộng Đồng Nghề Da Việt Nam
+# RAPMAU.COM — Thư Viện Rập Mẫu Đồ Da 1:1 & Gia Công Khuôn Mẫu
 
-> Kho 254 rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF) với danh mục mẫu dùng thử miễn phí, 25 đầu sách/giáo trình nghề da, diễn đàn 114 chủ đề kỹ thuật xưởng và kết nối gia công Khuôn Bế, Khuôn Sắt, Khuôn Mica, Khuôn In 3D, Khuôn In Logo.
+> Kho 254 rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF), 25 đầu sách/giáo trình nghề da, diễn đàn 114 chủ đề kỹ thuật xưởng và gia công Khuôn Bế, Khuôn Sắt, Khuôn Mica. Chính sách giá hiện tại: Liên hệ báo giá.
+
+## Thông tin đơn vị & Chính sách
+- Đơn vị: RAPMAU.COM — Xưởng & Thư Viện Rập Mẫu Đồ Da 1:1
+- MST/GPKD: Đang cập nhật trước khi mở bán chính thức
+- Địa chỉ: Việt Nam (Cập nhật địa chỉ xưởng chính thức khi mở bán)
+- Email: info@rapmau.com
+- Chính sách giá: Liên hệ báo giá
+- [Giới thiệu](https://www.rapmau.com/gioi-thieu/) | [Liên hệ](https://www.rapmau.com/lien-he/) | [Hướng dẫn đặt hàng](https://www.rapmau.com/huong-dan-dat-hang/) | [Giao hàng & Đổi trả](https://www.rapmau.com/chinh-sach-giao-hang-doi-tra/) | [Bảo mật NDA](https://www.rapmau.com/chinh-sach-bao-mat/) | [Điều khoản](https://www.rapmau.com/dieu-khoan-su-dung/)
 
 ## Các khu vực chính
-- [Trang chủ & Kho 254 Rập Mẫu 1:1](https://www.rapmau.com/): Tải miễn phí các mẫu dùng thử PDF/DXF tỷ lệ 1:1, yêu cầu báo giá nhanh file rập & khuôn gia công.
-- [Diễn Đàn Hỏi Đáp Nghề Da](https://www.rapmau.com/cong-dong/): Thảo luận kỹ thuật may, đục, máy lạng da, máy trụ, sơn cạnh.
-- [Cẩm Nang Kỹ Thuật Đồ Da (AEO/FAQ)](https://www.rapmau.com/bai-viet): Hướng dẫn in rập 1:1, quy đổi bước đục & cỡ chỉ, tính Pia da thuộc.
-- [Xưởng B2B & Gia Công Khuôn](https://www.rapmau.com/b2b/): Kết nối xưởng sản xuất OEM/ODM và nhà cung cấp khuôn bế, khuôn sắt, mica, in 3D, dấu đồng logo.
+- [Trang chủ & Kho 254 Rập Mẫu 1:1](https://www.rapmau.com/): Tra cứu rập PDF/DXF tỷ lệ 1:1 và yêu cầu báo giá khuôn gia công.
+- [Diễn Đàn Hỏi Đáp Nghề Da](https://www.rapmau.com/cong-dong/): 114 chủ đề thảo luận kỹ thuật may, đục, máy lạng da, máy trụ, sơn cạnh.
+- [Cẩm Nang Kỹ Thuật Đồ Da (AEO/FAQ)](https://www.rapmau.com/bai-viet/): Hướng dẫn in rập 1:1, quy đổi bước đục & cỡ chỉ, tính Pia da thuộc.
+- [Xưởng B2B & Gia Công Khuôn](https://www.rapmau.com/b2b/): Kết nối xưởng sản xuất OEM/ODM và nhà cung cấp khuôn bế, khuôn sắt, mica.
+- [Bản đầy đủ cho AI (llms-full.txt)](https://www.rapmau.com/llms-full.txt)
 
 ## 21 Danh mục Rập Mẫu Đồ Da
-- [Rập Ví Da (Wallet & Cardholder) (65 mẫu)](https://www.rapmau.com/danh-muc/rap-vi-da)
-- [Rập Túi Xách Da (Handbag & Tote) (51 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-xach)
-- [Rập Túi Đeo Chéo & Sling Bag (25 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-deo-cheo)
-- [Rập Phụ Kiện Độc Đáo & Đồ Decor Da (23 mẫu)](https://www.rapmau.com/danh-muc/rap-phu-kien-doc-dao)
-- [Rập Balo Da (Leather Backpack) (17 mẫu)](https://www.rapmau.com/danh-muc/rap-balo-da)
-- [Rập Bao Đựng Kính Mắt (Glasses Case) (12 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-kinh)
-- [Rập Túi Nữ Thời Trang (Lady Bag) (10 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-nu)
-- [Rập Mũ Da & Nón Thủ Công (Cap & Hat) (9 mẫu)](https://www.rapmau.com/danh-muc/rap-mu-non-da)
-- [Rập Cặp Táp Công Sở (Briefcase) (8 mẫu)](https://www.rapmau.com/danh-muc/rap-cap-tap)
-- [Rập Bao Da Điện Thoại & Túi Đeo Cổ (4 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-da-dien-thoai)
-- [Rập Móc Khoá & Bao Chìa Khoá Da (4 mẫu)](https://www.rapmau.com/danh-muc/rap-moc-khoa)
-- [Rập Bao Hộ Chiếu (Passport Cover) (4 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-passport)
-- [Mẫu Hoa Văn Chạm Khắc Da (Carving & Sheridan) (4 mẫu)](https://www.rapmau.com/danh-muc/hoa-van-cham-khac-da)
-- [Rập Bao Máy Ảnh & Dây Đeo Camera (3 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-may-anh)
-- [Sách & Giáo Trình Kỹ Thuật Làm Đồ Da (Ebook PDF) (3 mẫu)](https://www.rapmau.com/danh-muc/sach-giao-trinh-do-da)
-- [Rập Túi Du Lịch (Weekender & Duffle) (3 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-du-lich)
-- [Rập Giày Dép Da Thủ Công (Shoes & Slippers) (3 mẫu)](https://www.rapmau.com/danh-muc/rap-giay-dep)
-- [Rập Dây Đồng Hồ (Apple Watch / Classic) (2 mẫu)](https://www.rapmau.com/danh-muc/rap-day-dong-ho)
-- [Rập Áo Da & Giáp Da (Leather Vest & Armor) (2 mẫu)](https://www.rapmau.com/danh-muc/rap-ao-da)
-- [Rập Bao Da Laptop / MacBook (1 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-da-laptop)
-- [Rập Tạp Dề Da Nghệ Nhân (Craft Apron) (1 mẫu)](https://www.rapmau.com/danh-muc/rap-tap-de-da)
+- [Rập Ví Da (Wallet & Cardholder) (65 mẫu)](https://www.rapmau.com/danh-muc/rap-vi-da/)
+- [Rập Túi Xách Da (Handbag & Tote) (51 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-xach/)
+- [Rập Túi Đeo Chéo & Sling Bag (25 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-deo-cheo/)
+- [Rập Phụ Kiện Độc Đáo & Đồ Decor Da (23 mẫu)](https://www.rapmau.com/danh-muc/rap-phu-kien-doc-dao/)
+- [Rập Balo Da (Leather Backpack) (17 mẫu)](https://www.rapmau.com/danh-muc/rap-balo-da/)
+- [Rập Bao Đựng Kính Mắt (Glasses Case) (12 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-kinh/)
+- [Rập Túi Nữ Thời Trang (Lady Bag) (10 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-nu/)
+- [Rập Mũ Da & Nón Thủ Công (Cap & Hat) (9 mẫu)](https://www.rapmau.com/danh-muc/rap-mu-non-da/)
+- [Rập Cặp Táp Công Sở (Briefcase) (8 mẫu)](https://www.rapmau.com/danh-muc/rap-cap-tap/)
+- [Rập Bao Da Điện Thoại & Túi Đeo Cổ (4 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-da-dien-thoai/)
+- [Rập Móc Khoá & Bao Chìa Khoá Da (4 mẫu)](https://www.rapmau.com/danh-muc/rap-moc-khoa/)
+- [Rập Bao Hộ Chiếu (Passport Cover) (4 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-passport/)
+- [Mẫu Hoa Văn Chạm Khắc Da (Carving & Sheridan) (4 mẫu)](https://www.rapmau.com/danh-muc/hoa-van-cham-khac-da/)
+- [Rập Bao Máy Ảnh & Dây Đeo Camera (3 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-may-anh/)
+- [Sách & Giáo Trình Kỹ Thuật Làm Đồ Da (Ebook PDF) (3 mẫu)](https://www.rapmau.com/danh-muc/sach-giao-trinh-do-da/)
+- [Rập Túi Du Lịch (Weekender & Duffle) (3 mẫu)](https://www.rapmau.com/danh-muc/rap-tui-du-lich/)
+- [Rập Giày Dép Da Thủ Công (Shoes & Slippers) (3 mẫu)](https://www.rapmau.com/danh-muc/rap-giay-dep/)
+- [Rập Dây Đồng Hồ (Apple Watch / Classic) (2 mẫu)](https://www.rapmau.com/danh-muc/rap-day-dong-ho/)
+- [Rập Áo Da & Giáp Da (Leather Vest & Armor) (2 mẫu)](https://www.rapmau.com/danh-muc/rap-ao-da/)
+- [Rập Bao Da Laptop / MacBook (1 mẫu)](https://www.rapmau.com/danh-muc/rap-bao-da-laptop/)
+- [Rập Tạp Dề Da Nghệ Nhân (Craft Apron) (1 mẫu)](https://www.rapmau.com/danh-muc/rap-tap-de-da/)
 
 ## Bài viết Cẩm Nang Chuyên Sâu
-- [Hướng Dẫn Cách In Rập Đồ Da File PDF Tỷ Lệ 1:1 Chuẩn Kích Thước Trên Giấy A4, A3 & Ghép Trang](https://www.rapmau.com/bai-viet/huong-dan-in-rap-pdf-ty-le-1-1-chuan-kich-thuoc-a4-a3)
-- [So Sánh Rập PDF, Rập Giấy Cứng 350gsm, Rập Mica 2mm Cắt Laser Và Khuôn Bế Thép: Nên Chọn Loại Nào?](https://www.rapmau.com/bai-viet/so-sanh-rap-pdf-rap-giay-cung-350gsm-rap-mica-2mm-va-khuon-be)
-- [Người Mới Bắt Đầu Học Làm Đồ Da Handmade Cần Chuẩn Bị Những Dụng Cụ Cơ Bản Nào? (Checklist Tiết Kiệm)](https://www.rapmau.com/bai-viet/nguoi-moi-hoc-lam-do-da-handmade-can-chuan-bi-dung-cu-gi)
-- [Bảng Quy Đổi Bước Đục Lỗ Da (3.0mm, 3.38mm, 4.0mm, 5.0mm) Với Cỡ Chỉ Sáp & Kim Khâu Chuẩn Xưởng](https://www.rapmau.com/bai-viet/bang-quy-doi-buoc-duc-lo-3-0-3-38-4-0mm-va-co-chi-sap-khau-da)
-- [Cách Chọn Da Thuộc (Da Bò Veg-Tan Ý, Da Nappa, Da Dê, Da Heo Lót) & Độ Dày Da Chuẩn Theo Từng Mẫu Rập](https://www.rapmau.com/bai-viet/cach-chon-da-bo-veg-tan-da-nappa-da-de-va-da-heo-lot-theo-mau-rap)
-- [Quy Trình 7 Bước Tự Làm Ví Da Handmade Tại Nhà Từ Bản Vẽ Rập 1:1 Đến Đánh Bóng & Sơn Cạnh](https://www.rapmau.com/bai-viet/quy-trinh-7-buoc-lam-vi-da-handmade-tu-ban-ve-rap-den-hoan-thien-son-canh)
-- [1 Pia (SF) Da Bằng Bao Nhiêu Cm²? Công Thức Tính Diện Tích Da Thuộc Cần Mua Cho Ví, Túi Xách & Thắt Lưng](https://www.rapmau.com/bai-viet/cach-tinh-dien-tich-da-thuoc-pia-sf-can-mua-cho-vi-da-tui-xach)
-- [Kỹ Thuật Dán Mép Da Bằng Keo Renia Italy, Keo B7000 & Bảo Dưỡng Đồ Da Bằng Dầu Dưỡng Leather Balm](https://www.rapmau.com/bai-viet/cach-su-dung-keo-dan-da-b7000-keo-renia-va-dau-duong-leather-balm)
-
-## Liên hệ hợp tác & Kết nối Xưởng / Nhà Cung Cấp
-- Email: info@rapmau.com
-- Hotline/Zalo: 0971.463.768
+- [Hướng Dẫn Cách In Rập Đồ Da File PDF Tỷ Lệ 1:1 Chuẩn Kích Thước Trên Giấy A4, A3 & Ghép Trang](https://www.rapmau.com/bai-viet/huong-dan-in-rap-pdf-ty-le-1-1-chuan-kich-thuoc-a4-a3/)
+- [So Sánh Rập PDF, Rập Giấy Cứng 350gsm, Rập Mica 2mm Cắt Laser Và Khuôn Bế Thép: Nên Chọn Loại Nào?](https://www.rapmau.com/bai-viet/so-sanh-rap-pdf-rap-giay-cung-350gsm-rap-mica-2mm-va-khuon-be/)
+- [Người Mới Bắt Đầu Học Làm Đồ Da Handmade Cần Chuẩn Bị Những Dụng Cụ Cơ Bản Nào? (Checklist Tiết Kiệm)](https://www.rapmau.com/bai-viet/nguoi-moi-hoc-lam-do-da-handmade-can-chuan-bi-dung-cu-gi/)
+- [Bảng Quy Đổi Bước Đục Lỗ Da (3.0mm, 3.38mm, 4.0mm, 5.0mm) Với Cỡ Chỉ Sáp & Kim Khâu Chuẩn Xưởng](https://www.rapmau.com/bai-viet/bang-quy-doi-buoc-duc-lo-3-0-3-38-4-0mm-va-co-chi-sap-khau-da/)
+- [Cách Chọn Da Thuộc (Da Bò Veg-Tan Ý, Da Nappa, Da Dê, Da Heo Lót) & Độ Dày Da Chuẩn Theo Từng Mẫu Rập](https://www.rapmau.com/bai-viet/cach-chon-da-bo-veg-tan-da-nappa-da-de-va-da-heo-lot-theo-mau-rap/)
+- [Quy Trình 7 Bước Tự Làm Ví Da Handmade Tại Nhà Từ Bản Vẽ Rập 1:1 Đến Đánh Bóng & Sơn Cạnh](https://www.rapmau.com/bai-viet/quy-trinh-7-buoc-lam-vi-da-handmade-tu-ban-ve-rap-den-hoan-thien-son-canh/)
+- [1 Pia (SF) Da Bằng Bao Nhiêu Cm²? Công Thức Tính Diện Tích Da Thuộc Cần Mua Cho Ví, Túi Xách & Thắt Lưng](https://www.rapmau.com/bai-viet/cach-tinh-dien-tich-da-thuoc-pia-sf-can-mua-cho-vi-da-tui-xach/)
+- [Kỹ Thuật Dán Mép Da Bằng Keo Renia Italy, Keo B7000 & Bảo Dưỡng Đồ Da Bằng Dầu Dưỡng Leather Balm](https://www.rapmau.com/bai-viet/cach-su-dung-keo-dan-da-b7000-keo-renia-va-dau-duong-leather-balm/)
