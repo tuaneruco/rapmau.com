@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:20:21.446615",
+  "generatedAt": "2026-12-12T09:22:14.767956",
   "totalPages": 288,
   "avgScore": 100.0,
   "aioAssets": {
@@ -66,8 +66,8 @@
         "WebSite",
         "FAQPage"
       ],
-      "wordCount": 3262,
-      "internalLinks": 71,
+      "wordCount": 3419,
+      "internalLinks": 76,
       "score": 100,
       "issues": []
     },
@@ -165,7 +165,7 @@
       "h3Count": 14,
       "schemas": [
         "BreadcrumbList",
-        "LocalBusiness"
+        "Organization"
       ],
       "wordCount": 2638,
       "internalLinks": 11,
@@ -266,8 +266,8 @@
         "CollectionPage",
         "FAQPage"
       ],
-      "wordCount": 3262,
-      "internalLinks": 71,
+      "wordCount": 3419,
+      "internalLinks": 76,
       "score": 100,
       "issues": []
     },
@@ -334,8 +334,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4121,
-      "internalLinks": 73,
+      "wordCount": 4278,
+      "internalLinks": 78,
       "score": 100,
       "issues": []
     },
@@ -401,8 +401,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 3993,
-      "internalLinks": 72,
+      "wordCount": 4150,
+      "internalLinks": 77,
       "score": 100,
       "issues": []
     },
@@ -468,8 +468,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4188,
-      "internalLinks": 72,
+      "wordCount": 4345,
+      "internalLinks": 77,
       "score": 100,
       "issues": []
     },
@@ -535,8 +535,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4045,
-      "internalLinks": 73,
+      "wordCount": 4202,
+      "internalLinks": 78,
       "score": 100,
       "issues": []
     },
@@ -601,8 +601,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4027,
-      "internalLinks": 71,
+      "wordCount": 4184,
+      "internalLinks": 76,
       "score": 100,
       "issues": []
     },
@@ -666,8 +666,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4081,
-      "internalLinks": 73,
+      "wordCount": 4238,
+      "internalLinks": 78,
       "score": 100,
       "issues": []
     },
@@ -733,8 +733,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4049,
-      "internalLinks": 71,
+      "wordCount": 4206,
+      "internalLinks": 76,
       "score": 100,
       "issues": []
     },
@@ -800,8 +800,8 @@
         "Article",
         "FAQPage"
       ],
-      "wordCount": 4135,
-      "internalLinks": 72,
+      "wordCount": 4292,
+      "internalLinks": 77,
       "score": 100,
       "issues": []
     },
@@ -861,8 +861,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3407,
-      "internalLinks": 83,
+      "wordCount": 3564,
+      "internalLinks": 88,
       "score": 100,
       "issues": []
     },
@@ -922,8 +922,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3433,
-      "internalLinks": 83,
+      "wordCount": 3590,
+      "internalLinks": 88,
       "score": 100,
       "issues": []
     },
@@ -983,8 +983,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3434,
-      "internalLinks": 83,
+      "wordCount": 3591,
+      "internalLinks": 88,
       "score": 100,
       "issues": []
     },
@@ -1044,8 +1044,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3461,
-      "internalLinks": 81,
+      "wordCount": 3618,
+      "internalLinks": 86,
       "score": 100,
       "issues": []
     },
@@ -1104,8 +1104,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3256,
-      "internalLinks": 69,
+      "wordCount": 3413,
+      "internalLinks": 74,
       "score": 100,
       "issues": []
     },
@@ -1159,8 +1159,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3192,
-      "internalLinks": 59,
+      "wordCount": 3349,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -1212,8 +1212,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3152,
-      "internalLinks": 55,
+      "wordCount": 3309,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -1264,8 +1264,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3164,
-      "internalLinks": 53,
+      "wordCount": 3321,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -1315,8 +1315,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3107,
-      "internalLinks": 51,
+      "wordCount": 3264,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -1362,8 +1362,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3043,
-      "internalLinks": 43,
+      "wordCount": 3200,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -1409,8 +1409,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3037,
-      "internalLinks": 43,
+      "wordCount": 3194,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -1456,8 +1456,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3027,
-      "internalLinks": 43,
+      "wordCount": 3184,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -1503,8 +1503,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3042,
-      "internalLinks": 43,
+      "wordCount": 3199,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -1549,8 +1549,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3017,
-      "internalLinks": 41,
+      "wordCount": 3174,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -1595,8 +1595,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3027,
-      "internalLinks": 41,
+      "wordCount": 3184,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -1641,8 +1641,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3014,
-      "internalLinks": 41,
+      "wordCount": 3171,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -1687,8 +1687,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3020,
-      "internalLinks": 41,
+      "wordCount": 3177,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -1732,8 +1732,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 2996,
-      "internalLinks": 39,
+      "wordCount": 3153,
+      "internalLinks": 44,
       "score": 100,
       "issues": []
     },
@@ -1777,8 +1777,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 3001,
-      "internalLinks": 39,
+      "wordCount": 3158,
+      "internalLinks": 44,
       "score": 100,
       "issues": []
     },
@@ -1821,8 +1821,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 2970,
-      "internalLinks": 37,
+      "wordCount": 3127,
+      "internalLinks": 42,
       "score": 100,
       "issues": []
     },
@@ -1865,8 +1865,8 @@
         "BreadcrumbList",
         "CollectionPage"
       ],
-      "wordCount": 2975,
-      "internalLinks": 37,
+      "wordCount": 3132,
+      "internalLinks": 42,
       "score": 100,
       "issues": []
     },
@@ -1920,8 +1920,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -1975,8 +1975,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2030,8 +2030,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2085,8 +2085,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2140,8 +2140,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2195,8 +2195,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2250,8 +2250,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2305,8 +2305,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2360,8 +2360,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2415,8 +2415,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2470,8 +2470,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2525,8 +2525,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2580,8 +2580,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2635,8 +2635,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2690,8 +2690,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2745,8 +2745,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2800,8 +2800,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3182,
-      "internalLinks": 59,
+      "wordCount": 3339,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2855,8 +2855,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2910,8 +2910,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -2965,8 +2965,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3020,8 +3020,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3075,8 +3075,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3130,8 +3130,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3185,8 +3185,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3240,8 +3240,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3295,8 +3295,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3350,8 +3350,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3405,8 +3405,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3460,8 +3460,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -3504,8 +3504,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 2989,
-      "internalLinks": 37,
+      "wordCount": 3146,
+      "internalLinks": 42,
       "score": 100,
       "issues": []
     },
@@ -3551,8 +3551,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 43,
+      "wordCount": 3213,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -3598,8 +3598,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 43,
+      "wordCount": 3213,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -3645,8 +3645,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 43,
+      "wordCount": 3213,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -3692,8 +3692,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 43,
+      "wordCount": 3213,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -3743,8 +3743,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -3794,8 +3794,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -3845,8 +3845,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -3896,8 +3896,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -3947,8 +3947,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -3998,8 +3998,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -4049,8 +4049,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -4100,8 +4100,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3126,
-      "internalLinks": 51,
+      "wordCount": 3283,
+      "internalLinks": 56,
       "score": 100,
       "issues": []
     },
@@ -4146,8 +4146,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3032,
-      "internalLinks": 41,
+      "wordCount": 3189,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -4192,8 +4192,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3032,
-      "internalLinks": 41,
+      "wordCount": 3189,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -4238,8 +4238,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3032,
-      "internalLinks": 41,
+      "wordCount": 3189,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -4285,8 +4285,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3054,
-      "internalLinks": 43,
+      "wordCount": 3211,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -4332,8 +4332,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3054,
-      "internalLinks": 43,
+      "wordCount": 3211,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -4379,8 +4379,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3054,
-      "internalLinks": 43,
+      "wordCount": 3211,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -4426,8 +4426,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3054,
-      "internalLinks": 43,
+      "wordCount": 3211,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -4478,8 +4478,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4530,8 +4530,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4582,8 +4582,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4634,8 +4634,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4686,8 +4686,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4738,8 +4738,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4790,8 +4790,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4842,8 +4842,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4894,8 +4894,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3176,
-      "internalLinks": 53,
+      "wordCount": 3333,
+      "internalLinks": 58,
       "score": 100,
       "issues": []
     },
@@ -4949,8 +4949,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5004,8 +5004,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5059,8 +5059,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5114,8 +5114,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5169,8 +5169,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5224,8 +5224,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5279,8 +5279,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5334,8 +5334,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5389,8 +5389,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5444,8 +5444,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5499,8 +5499,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5554,8 +5554,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5609,8 +5609,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5664,8 +5664,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5719,8 +5719,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5774,8 +5774,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5829,8 +5829,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5884,8 +5884,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5939,8 +5939,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -5994,8 +5994,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -6049,8 +6049,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -6104,8 +6104,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -6159,8 +6159,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3237,
-      "internalLinks": 59,
+      "wordCount": 3394,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -6205,8 +6205,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 41,
+      "wordCount": 3213,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -6251,8 +6251,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 41,
+      "wordCount": 3213,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -6297,8 +6297,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3056,
-      "internalLinks": 41,
+      "wordCount": 3213,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -6343,8 +6343,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3030,
-      "internalLinks": 41,
+      "wordCount": 3187,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -6389,8 +6389,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3030,
-      "internalLinks": 41,
+      "wordCount": 3187,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -6435,8 +6435,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3030,
-      "internalLinks": 41,
+      "wordCount": 3187,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -6488,8 +6488,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6541,8 +6541,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6594,8 +6594,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6647,8 +6647,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6700,8 +6700,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6753,8 +6753,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6806,8 +6806,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6859,8 +6859,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6912,8 +6912,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -6965,8 +6965,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3179,
-      "internalLinks": 55,
+      "wordCount": 3336,
+      "internalLinks": 60,
       "score": 100,
       "issues": []
     },
@@ -7020,8 +7020,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7075,8 +7075,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7130,8 +7130,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7185,8 +7185,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7240,8 +7240,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7295,8 +7295,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7350,8 +7350,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7405,8 +7405,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7460,8 +7460,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7515,8 +7515,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7570,8 +7570,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7625,8 +7625,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7680,8 +7680,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7735,8 +7735,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7790,8 +7790,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7845,8 +7845,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7900,8 +7900,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -7955,8 +7955,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8010,8 +8010,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8065,8 +8065,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8120,8 +8120,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8175,8 +8175,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8230,8 +8230,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8285,8 +8285,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8340,8 +8340,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8395,8 +8395,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8450,8 +8450,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8505,8 +8505,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8560,8 +8560,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8615,8 +8615,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8670,8 +8670,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8725,8 +8725,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8780,8 +8780,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8835,8 +8835,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8890,8 +8890,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -8945,8 +8945,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9000,8 +9000,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9055,8 +9055,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9110,8 +9110,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9165,8 +9165,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9220,8 +9220,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9275,8 +9275,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9330,8 +9330,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9385,8 +9385,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9440,8 +9440,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9495,8 +9495,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9550,8 +9550,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9605,8 +9605,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9660,8 +9660,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9715,8 +9715,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9770,8 +9770,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3215,
-      "internalLinks": 59,
+      "wordCount": 3372,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9825,8 +9825,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9880,8 +9880,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9935,8 +9935,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -9990,8 +9990,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10045,8 +10045,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10100,8 +10100,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10155,8 +10155,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10210,8 +10210,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10265,8 +10265,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10320,8 +10320,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10375,8 +10375,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10430,8 +10430,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10485,8 +10485,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10540,8 +10540,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3212,
-      "internalLinks": 59,
+      "wordCount": 3369,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10595,8 +10595,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10650,8 +10650,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10705,8 +10705,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10760,8 +10760,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10815,8 +10815,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10870,8 +10870,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10925,8 +10925,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -10980,8 +10980,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11035,8 +11035,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11090,8 +11090,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11145,8 +11145,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3211,
-      "internalLinks": 59,
+      "wordCount": 3368,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11189,8 +11189,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 2991,
-      "internalLinks": 37,
+      "wordCount": 3148,
+      "internalLinks": 42,
       "score": 100,
       "issues": []
     },
@@ -11244,8 +11244,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11299,8 +11299,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11354,8 +11354,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11409,8 +11409,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11464,8 +11464,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11519,8 +11519,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11574,8 +11574,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11629,8 +11629,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11684,8 +11684,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11739,8 +11739,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11794,8 +11794,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11849,8 +11849,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11904,8 +11904,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -11959,8 +11959,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12014,8 +12014,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12069,8 +12069,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12124,8 +12124,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12179,8 +12179,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12234,8 +12234,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12289,8 +12289,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12344,8 +12344,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12399,8 +12399,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12454,8 +12454,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12509,8 +12509,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12564,8 +12564,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12619,8 +12619,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3209,
-      "internalLinks": 59,
+      "wordCount": 3366,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12674,8 +12674,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3209,
-      "internalLinks": 59,
+      "wordCount": 3366,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12729,8 +12729,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3209,
-      "internalLinks": 59,
+      "wordCount": 3366,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12784,8 +12784,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3209,
-      "internalLinks": 59,
+      "wordCount": 3366,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12839,8 +12839,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12894,8 +12894,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -12949,8 +12949,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13004,8 +13004,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13059,8 +13059,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13114,8 +13114,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13169,8 +13169,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13224,8 +13224,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13279,8 +13279,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13334,8 +13334,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13389,8 +13389,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13444,8 +13444,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13499,8 +13499,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13554,8 +13554,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13609,8 +13609,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13664,8 +13664,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13719,8 +13719,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13774,8 +13774,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3209,
-      "internalLinks": 59,
+      "wordCount": 3366,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13829,8 +13829,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13884,8 +13884,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13939,8 +13939,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -13994,8 +13994,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14049,8 +14049,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14104,8 +14104,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14159,8 +14159,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14214,8 +14214,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14269,8 +14269,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14324,8 +14324,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14379,8 +14379,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14434,8 +14434,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14489,8 +14489,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14544,8 +14544,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14599,8 +14599,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14654,8 +14654,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14709,8 +14709,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3208,
-      "internalLinks": 59,
+      "wordCount": 3365,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     },
@@ -14756,8 +14756,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3045,
-      "internalLinks": 43,
+      "wordCount": 3202,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -14803,8 +14803,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3045,
-      "internalLinks": 43,
+      "wordCount": 3202,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -14850,8 +14850,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3045,
-      "internalLinks": 43,
+      "wordCount": 3202,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -14897,8 +14897,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3045,
-      "internalLinks": 43,
+      "wordCount": 3202,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -14942,8 +14942,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3017,
-      "internalLinks": 39,
+      "wordCount": 3174,
+      "internalLinks": 44,
       "score": 100,
       "issues": []
     },
@@ -14987,8 +14987,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3017,
-      "internalLinks": 39,
+      "wordCount": 3174,
+      "internalLinks": 44,
       "score": 100,
       "issues": []
     },
@@ -15033,8 +15033,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3039,
-      "internalLinks": 41,
+      "wordCount": 3196,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -15079,8 +15079,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3039,
-      "internalLinks": 41,
+      "wordCount": 3196,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -15125,8 +15125,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3039,
-      "internalLinks": 41,
+      "wordCount": 3196,
+      "internalLinks": 46,
       "score": 100,
       "issues": []
     },
@@ -15172,8 +15172,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3065,
-      "internalLinks": 43,
+      "wordCount": 3222,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -15219,8 +15219,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3065,
-      "internalLinks": 43,
+      "wordCount": 3222,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -15266,8 +15266,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3065,
-      "internalLinks": 43,
+      "wordCount": 3222,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -15313,8 +15313,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3065,
-      "internalLinks": 43,
+      "wordCount": 3222,
+      "internalLinks": 48,
       "score": 100,
       "issues": []
     },
@@ -15358,8 +15358,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3015,
-      "internalLinks": 39,
+      "wordCount": 3172,
+      "internalLinks": 44,
       "score": 100,
       "issues": []
     },
@@ -15403,8 +15403,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3015,
-      "internalLinks": 39,
+      "wordCount": 3172,
+      "internalLinks": 44,
       "score": 100,
       "issues": []
     },
@@ -15458,8 +15458,8 @@
         "BreadcrumbList",
         "Product"
       ],
-      "wordCount": 3196,
-      "internalLinks": 59,
+      "wordCount": 3353,
+      "internalLinks": 64,
       "score": 100,
       "issues": []
     }
