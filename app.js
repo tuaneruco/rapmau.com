@@ -359,9 +359,9 @@ async function initApp() {
 }
 
 const DEFAULT_SEO = {
-  title: 'RAPMAU.COM — Kho 254 Rập Mẫu Đồ Da 1:1 (PDF/DXF), Khuôn Sắt, Rập Mica & Khuôn Bế',
+  title: 'RAPMAU.COM — Kho 254 Rập Mẫu Đồ Da 1:1 (PDF/DXF), Khuôn Sắt, Dưỡng Mica & Khuôn Dao Bế',
   description:
-    'Kho 254 rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF), gia công Khuôn Sắt, Rập Mica 2mm, Khuôn Bế thép, 25 sách nghề da & diễn đàn 114 chủ đề kỹ thuật xưởng. Liên hệ: info@rapmau.com.',
+    'Kho 254 rập mẫu đồ da chuẩn tỷ lệ 1:1 (PDF/DXF), gia công Khuôn Sắt, Rập / Dưỡng Mica 2mm full lỗ đục, Khuôn Dao Bế thép dập da, 25 sách nghề da & diễn đàn 114 chủ đề kỹ thuật xưởng. Liên hệ: info@rapmau.com.',
   canonical: 'https://www.rapmau.com/',
   h1Html:
     'Chọn <span class="text-accent">rập PDF/DXF</span>, <span class="text-accent">khuôn sắt</span>, <span class="text-accent">rập mica</span> hoặc <span class="text-accent">khuôn theo mẫu</span>'

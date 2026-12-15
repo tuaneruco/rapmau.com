@@ -7,6 +7,33 @@
 
 ## Toàn văn Cẩm Nang Kỹ Thuật & Hỏi Đáp (FAQ)
 
+### Quy Trình Làm Khuôn Dao Bế, Khuôn Sắt & Dưỡng Mica 2mm Từ File Rập PDF/DXF 1:1
+URL: https://www.rapmau.com/bai-viet/gia-cong-khuon-dao-be-duong-mica-tu-file-pdf-dxf/
+Q: Từ file rập PDF 1:1 có làm được khuôn dao bế thép hay cắt dưỡng mica full lỗ đục không?
+A: Có. Từ file rập PDF hoặc DXF/AI chuẩn tỷ lệ 1:1, xưởng sẽ kiểm tra lại đường cắt, đường cấn và bước lỗ đục (3.0mm, 3.38mm, 4.0mm) để chuyển sang máy laser cắt dưỡng mica 2mm (1–2 ngày), cắt khuôn sắt (2–3 ngày) hoặc uốn lưỡi dao thép làm khuôn dao bế / khuôn dao chặt dùng cho máy dập da (3–5 ngày).
+1. Phân biệt Rập Mica (Dưỡng Mica), Khuôn Sắt và Khuôn Dao Bế 
+ 
+ 
+ Dưỡng Mica / Rập Mica 2mm full lỗ đục: Cắt CNC Laser từ mica trong suốt Đài Loan, nhìn xuyên bề mặt da bò để né sẹo và căn vân đẹp, dùng bút nhũ lấy dấu và đục tay. Phù hợp thợ làm tay và xưởng nhỏ. 
+ 
+ Khuôn Sắt chuẩn 1:1: Cắt định hình chắc chắn, bền cạnh, dùng để rọc dao trổ nhanh và giữ phom ổn định khi làm lặp lại nhiều sản phẩm. 
+ 
+ Khuôn Dao Bế / Khuôn Dao Chặt (Khuôn dập da): Lưỡi dao thép sắc bén uốn theo biên dạng rập trên đế gỗ hoặc đế mica, ép bằng máy bế thủy lực hoặc máy dập tay để chặt đứt chi tiết ví, túi, dây đồng hồ hàng loạt trong vài giây. 
+ 
+
+2. Cần chuẩn bị thông số gì khi đặt gia công khuôn từ file rập? 
+ 
+ 
+ Mã SKU hoặc file vector/PDF 1:1: Chọn trực tiếp mã SKU trong kho 254 mẫu của RAPMAU.COM hoặc gửi file PDF/DXF/AI/CDR tỷ lệ 1:1. 
+ 
+ Độ dày da & loại máy dập: Báo rõ độ dày da sử dụng (1.0mm – 2.2mm) và chiều cao dao / lực ép máy bế (nếu làm khuôn dao chặt). 
+ 
+ Tuỳ chọn lỗ đục & đường cấn: Chọn giữ nguyên đường may trơn hoặc gắn thêm kim đục lỗ (3.38mm, 4.0mm) trên dưỡng mica / khuôn bế.
+Q: Nên chọn dưỡng mica 2mm, khuôn sắt hay khuôn dao bế thép khi sản xuất ví và túi da?
+A: Nếu làm đơn chiếc hoặc muốn chọn vân da đẹp trên da bò cao cấp, hãy chọn dưỡng mica 2mm trong suốt full lỗ đục (1–2 ngày). Nếu cắt tay thường xuyên cần độ cứng mép, chọn khuôn sắt (2–3 ngày). Nếu sản xuất số lượng lớn trên máy ép thủy lực, chọn khuôn dao bế / khuôn dao chặt thép (3–5 ngày).
+Q: Đặt làm khuôn bế đồ da theo yêu cầu cần chuẩn bị những gì?
+A: Bạn chỉ cần gửi mã SKU mẫu trên RAPMAU.COM hoặc file PDF/DXF/AI tỷ lệ 1:1 kèm yêu cầu độ dày da, bước đục lỗ và loại máy bế đang dùng để xưởng báo giá và kiểm tra kỹ thuật trước khi uốn dao.
+
 ### Hướng Dẫn Cách In Rập Đồ Da File PDF Tỷ Lệ 1:1 Chuẩn Kích Thước Trên Giấy A4, A3 & Ghép Trang
 URL: https://www.rapmau.com/bai-viet/huong-dan-in-rap-pdf-ty-le-1-1-chuan-kich-thuoc-a4-a3/
 Q: Làm thế nào để in file rập đồ da PDF đúng tỷ lệ 1:1 không bị co giãn kích thước?
