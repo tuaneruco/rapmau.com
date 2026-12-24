@@ -718,9 +718,11 @@ function getFilteredPatterns() {
   const q = adminState.searchQuery.trim().toLowerCase();
   const lockedVendorId = getActiveVendorId();
   const onlyTrial = Boolean(document.getElementById('adminOnlyTrialChk')?.checked);
+  const onlyCommercial = Boolean(document.getElementById('adminOnlyCommercialChk')?.checked);
   return adminState.products.filter((p) => {
     if (lockedVendorId && (p.vendorId || 'rapmau') !== lockedVendorId) return false;
     if (onlyTrial && p.isTrialFree !== true) return false;
+    if (onlyCommercial && !(p.variants || []).some((v) => Number(v.price) > 0)) return false;
     if (adminState.selectedCat !== 'all' && p.categoryKey !== adminState.selectedCat) return false;
     if (q) {
       const hay = `${p.sku} ${p.title} ${p.categoryShort} ${p.folderPath || ''}`.toLowerCase();
@@ -1644,6 +1646,9 @@ function bindAdminEvents() {
 
   // Lưu ngay khi tích chọn Ẩn / Nổi bật / Trang chủ / Dùng thử
   document.getElementById('adminOnlyTrialChk')?.addEventListener('change', () => {
+    renderPatternsTable();
+  });
+  document.getElementById('adminOnlyCommercialChk')?.addEventListener('change', () => {
     renderPatternsTable();
   });
 

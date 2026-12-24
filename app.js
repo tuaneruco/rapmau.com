@@ -46,10 +46,8 @@ function formatVND(amount) {
 
 function formatVariantPrice(variant, product = null) {
   if (!variant) return 'Giá liên hệ';
-  const priceMode = (state.catalog && state.catalog.site && state.catalog.site.priceMode) || 'contact';
-  if (priceMode !== 'contact' && Number(variant.price) > 0) {
-    return formatVND(variant.price);
-  }
+  const amount = Number(variant.price) || 0;
+  if (amount > 0) return formatVND(amount);
   if (product && product.isTrialFree === true && variant.id === 'pdf_dxf') {
     return 'Dùng thử miễn phí';
   }
@@ -428,21 +426,22 @@ function buildProductJsonLd(product) {
       { '@type': 'PropertyValue', name: 'Số chi tiết', value: product.pieceCount || 'Đủ chi tiết 1:1' }
     ]
   };
-  const priceMode = (state.catalog && state.catalog.site && state.catalog.site.priceMode) || 'contact';
-  if (priceMode !== 'contact') {
+  const pricedVariants = (product.variants || []).filter((v) => Number(v.price) > 0);
+  if (pricedVariants.length > 0) {
+    const pricedPrices = pricedVariants.map((v) => Number(v.price));
     schema.offers = {
       '@type': 'AggregateOffer',
       url: prodUrl,
       priceCurrency: 'VND',
-      lowPrice,
-      highPrice,
-      offerCount: product.variants.length,
+      lowPrice: Math.min(...pricedPrices),
+      highPrice: Math.max(...pricedPrices),
+      offerCount: pricedVariants.length,
       availability: 'https://schema.org/InStock',
-      offers: product.variants.map((v) => ({
+      offers: pricedVariants.map((v) => ({
         '@type': 'Offer',
         name: v.name,
         sku: `${product.sku}-${v.id.toUpperCase()}`,
-        price: v.price,
+        price: Number(v.price),
         priceCurrency: 'VND',
         availability: 'https://schema.org/InStock',
         url: prodUrl
@@ -942,7 +941,9 @@ function renderProducts() {
                 ${
                   isFree
                     ? `<button type="button" class="btn-sm btn-add" data-action="add-cart" data-sku="${p.sku}" data-var="${activeVar.id}">⬇ Tải miễn phí</button>`
-                    : `<button type="button" class="btn-sm btn-add" data-action="quick-rfq" data-sku="${p.sku}" data-var="${activeVar.id}">📩 Báo giá nhanh</button>`
+                    : Number(activeVar.price) > 0
+                      ? `<button type="button" class="btn-sm btn-add" data-action="add-cart" data-sku="${p.sku}" data-var="${activeVar.id}">🛒 Đặt mua</button>`
+                      : `<button type="button" class="btn-sm btn-add" data-action="quick-rfq" data-sku="${p.sku}" data-var="${activeVar.id}">📩 Báo giá nhanh</button>`
                 }
               </div>
             </div>
@@ -1470,11 +1471,44 @@ async function openProductModal(sku, preferredVariantId, { pushUrl = true, showA
           </div>
         </div>
 
+        ${
+          activeVar.id === 'rap_mica'
+            ? `<div style="margin:10px 0; padding:10px 12px; border-radius:8px; background:#fffbeb; border:1px solid #fcd34d;">
+                <label for="modalMoldPunchOpt" style="display:block; font-size:12px; font-weight:800; color:#78350f; margin-bottom:4px;">⚙️ Tuỳ chọn lỗ đục trên Dưỡng / Rập Mica 2mm:</label>
+                <select id="modalMoldPunchOpt" style="width:100%; padding:7px 10px; border-radius:6px; border:1px solid #d97706; font-size:12.5px; font-weight:600; background:#fff;">
+                  <option value="Full lỗ đục ${product.chiselPitch || '3.38mm'}">Full lỗ đục chuẩn ${product.chiselPitch || '3.38mm'}</option>
+                  <option value="Full lỗ đục 3.0mm">Full lỗ đục 3.0mm (đồ nhỏ / ví mảnh)</option>
+                  <option value="Full lỗ đục 4.0mm">Full lỗ đục 4.0mm (túi xách / balo)</option>
+                  <option value="Chỉ cắt viền - không đục lỗ">Chỉ cắt viền (không đục lỗ)</option>
+                </select>
+              </div>`
+            : activeVar.id === 'khuon_be'
+              ? `<div style="margin:10px 0; padding:10px 12px; border-radius:8px; background:#fffbeb; border:1px solid #fcd34d; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div>
+                    <label for="modalDieBaseOpt" style="display:block; font-size:11.5px; font-weight:800; color:#78350f; margin-bottom:4px;">🪵 Đế khuôn bế:</label>
+                    <select id="modalDieBaseOpt" style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid #d97706; font-size:12px; font-weight:600; background:#fff;">
+                      <option value="Đế gỗ MDF 18mm">Đế gỗ MDF 18mm (Chuẩn xưởng)</option>
+                      <option value="Đế mica trong suốt">Đế mica trong suốt (Né sẹo/căn vân)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="modalDieBladeOpt" style="display:block; font-size:11.5px; font-weight:800; color:#78350f; margin-bottom:4px;">🔪 Dao &amp; Kim đục:</label>
+                    <select id="modalDieBladeOpt" style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid #d97706; font-size:12px; font-weight:600; background:#fff;">
+                      <option value="Dao thép + Gắn kim đục lỗ">Dao thép + Gắn kim đục lỗ</option>
+                      <option value="Dao thép chỉ cắt viền (không kim đục)">Chỉ cắt viền (không kim đục)</option>
+                    </select>
+                  </div>
+                </div>`
+              : ''
+        }
+
         <div class="detail-cta-row">
           ${
             isFreePdf
               ? `<button type="button" class="btn btn-primary detail-buy-btn" data-action="add-cart-modal" data-sku="${product.sku}" data-var="${activeVar.id}">⬇ Tải Miễn Phí Ngay</button>`
-              : `<button type="button" class="btn btn-primary detail-buy-btn" data-action="quick-rfq-modal" data-sku="${product.sku}" data-var="${activeVar.id}">📩 Yêu Cầu Báo Giá Nhanh (${activeVar.shortLabel})</button>`
+              : Number(activeVar.price) > 0
+                ? `<button type="button" class="btn btn-primary detail-buy-btn" data-action="add-cart-modal" data-sku="${product.sku}" data-var="${activeVar.id}">🛒 Đặt Mua ${activeVar.shortLabel} Ngay</button>`
+                : `<button type="button" class="btn btn-primary detail-buy-btn" data-action="quick-rfq-modal" data-sku="${product.sku}" data-var="${activeVar.id}">📩 Yêu Cầu Báo Giá Nhanh (${activeVar.shortLabel})</button>`
           }
           <button
             type="button"
@@ -1682,7 +1716,7 @@ function openToolDetailModal(toolId) {
   });
 }
 
-function addPatternToCart(sku, variantId) {
+function addPatternToCart(sku, variantId, specNote = '') {
   const product = state.products.find((p) => p.sku === sku);
   if (!product) return;
   const variant = getEffectiveVariant(product, variantId);
@@ -1693,11 +1727,11 @@ function addPatternToCart(sku, variantId) {
     return;
   }
   if (Number(variant.price) <= 0) {
-    openQuickQuoteModal(product.sku, variant.id);
+    openQuickQuoteModal(product.sku, variant.id, specNote);
     return;
   }
 
-  const cartKey = `${product.sku}__${variant.id}`;
+  const cartKey = `${product.sku}__${variant.id}${specNote ? '__' + specNote : ''}`;
   const existing = state.cart.find((c) => c.cartKey === cartKey);
   if (existing) {
     existing.qty += 1;
@@ -1710,7 +1744,7 @@ function addPatternToCart(sku, variantId) {
       vendorId: product.vendorId || 'rapmau',
       vendorName: product.vendorName || 'Xưởng RAPMAU.COM',
       variantId: variant.id,
-      variantName: variant.name,
+      variantName: specNote ? `${variant.name} (${specNote})` : variant.name,
       deliveryType: variant.deliveryType,
       price: variant.price,
       qty: 1,
@@ -1894,12 +1928,12 @@ const MOLD_TYPE_LABELS = {
   in_logo: 'Khuôn In Logo (Dấu Đồng / Ép Nhiệt / Ép Nhũ)'
 };
 
-function openQuickQuoteModal(sku = '', moldType = 'khuon_be') {
+function openQuickQuoteModal(sku = '', moldType = 'khuon_be', specNote = '') {
   const product = sku ? state.products.find((p) => p.sku === sku) : null;
   const backdrop = document.getElementById('cartModalBackdrop');
   const content = document.getElementById('cartModalContent');
   const selectedType = MOLD_TYPE_LABELS[moldType] ? moldType : 'khuon_be';
-  const skuDisplay = product ? `${product.sku} — ${product.title}` : sku || '';
+  const skuDisplay = product ? `${product.sku} — ${product.title}${specNote ? ' [' + specNote + ']' : ''}` : (sku || '');
 
   content.innerHTML = `
     <h2 style="color:var(--bg-saddle); margin-bottom:6px;">📩 Yêu Cầu Báo Giá Nhanh (RFQ)</h2>
@@ -3170,12 +3204,20 @@ function bindEvents() {
   document.getElementById('productModalContent').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
+    const readModalMoldSpec = () => {
+      const punch = document.getElementById('modalMoldPunchOpt')?.value;
+      const base = document.getElementById('modalDieBaseOpt')?.value;
+      const blade = document.getElementById('modalDieBladeOpt')?.value;
+      return [punch, base, blade].filter(Boolean).join(' • ');
+    };
     if (btn.dataset.action === 'add-cart-modal') {
+      const specNote = readModalMoldSpec();
       document.getElementById('productModalBackdrop').classList.add('hidden');
-      addPatternToCart(btn.dataset.sku, btn.dataset.var);
+      addPatternToCart(btn.dataset.sku, btn.dataset.var, specNote);
     } else if (btn.dataset.action === 'quick-rfq-modal') {
+      const specNote = readModalMoldSpec();
       document.getElementById('productModalBackdrop').classList.add('hidden');
-      openQuickQuoteModal(btn.dataset.sku, btn.dataset.var);
+      openQuickQuoteModal(btn.dataset.sku, btn.dataset.var, specNote);
     } else if (btn.dataset.action === 'add-tool') {
       addToolToCart(btn.dataset.id);
     }

@@ -16,6 +16,8 @@
 - [Diễn Đàn Hỏi Đáp Nghề Da](https://www.rapmau.com/cong-dong/): 114 chủ đề thảo luận kỹ thuật may, đục, máy lạng da, máy trụ, sơn cạnh.
 - [Cẩm Nang Kỹ Thuật Đồ Da (AEO/FAQ)](https://www.rapmau.com/bai-viet/): Hướng dẫn in rập 1:1, quy đổi bước đục & cỡ chỉ, tính Pia da thuộc.
 - [Xưởng B2B & Gia Công Khuôn](https://www.rapmau.com/b2b/): Kết nối xưởng sản xuất OEM/ODM và nhà cung cấp khuôn bế, khuôn sắt, mica.
+- [Khuôn Dao Bế Thép Theo Mẫu](https://www.rapmau.com/khuon-be-do-da/): Gia công khuôn dao bế, khuôn dao chặt đế gỗ/mica.
+- [Rập / Dưỡng Mica 2mm Full Lỗ Đục](https://www.rapmau.com/rap-mica-do-da/): Cắt laser dưỡng mica trong suốt 2mm chuẩn 1:1.
 - [Bản đầy đủ cho AI (llms-full.txt)](https://www.rapmau.com/llms-full.txt)
 
 ## 21 Danh mục Rập Mẫu Đồ Da
